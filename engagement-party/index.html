@@ -148,18 +148,28 @@ body::before{
 .req{color:var(--clay)}
 .hint{font-weight:400;color:var(--ink-soft);font-size:13px}
 
-select{
-  width:100%;padding:13px 40px 13px 15px;font:inherit;font-size:16px;
-  color:var(--ink);background-color:var(--cream);
-  border:1px solid var(--line);border-radius:12px;cursor:pointer;
-  appearance:none;-webkit-appearance:none;
-  background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236B6158' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
-  background-repeat:no-repeat;background-position:left 13px center;background-size:17px;
-  transition:.18s ease;
-}
-select:focus{outline:none;border-color:var(--clay);background-color:var(--white);
-  box-shadow:0 0 0 3px rgba(176,118,92,.13)}
-select:disabled{opacity:.65;cursor:default}
+/* מונה אורחים */
+.stepper{display:flex;align-items:center;gap:6px;width:max-content;
+  border:1px solid var(--line);border-radius:13px;background:var(--cream);padding:5px}
+.stepper button{width:42px;height:42px;border:0;border-radius:9px;background:var(--white);
+  color:var(--clay-deep);font-size:21px;line-height:1;cursor:pointer;
+  box-shadow:0 1px 2px rgba(44,38,34,.07);transition:.15s ease}
+.stepper button:hover:not(:disabled){background:var(--clay);color:#fff}
+.stepper button:disabled{opacity:.35;cursor:not-allowed}
+.stepper output{min-width:46px;text-align:center;font-size:19px;font-weight:700;
+  font-variant-numeric:tabular-nums}
+
+/* כרטיס לכל אורח */
+.guest-card{border:1px solid var(--line);border-radius:14px;padding:14px 14px 4px;
+  background:var(--cream);margin-bottom:10px;animation:fade .25s ease both}
+.guest-head{display:flex;align-items:center;gap:9px;margin-bottom:11px}
+.guest-head .num{width:23px;height:23px;border-radius:50%;background:var(--clay);
+  color:#fff;font-size:12.5px;font-weight:700;display:grid;place-items:center;flex:none}
+.guest-head .who{font-size:14.5px;font-weight:700}
+.guest-card .gname{margin-bottom:11px;background:var(--white)}
+.guest-card .chips{margin-bottom:4px}
+.guest-card .allergy{margin:10px 0 12px;background:var(--white)}
+.guest-card .chips label{font-size:13.5px;padding:8px 14px}
 
 .linkish{background:none;border:0;padding:0;font:inherit;font-weight:700;
   color:inherit;text-decoration:underline;cursor:pointer}
@@ -326,11 +336,11 @@ footer a{color:var(--clay-deep)}
         </div>
 
         <div class="field">
-          <label for="guest">בחרו את שמכם מהרשימה <span class="req">*</span></label>
-          <select id="guest" name="guest" required disabled>
-            <option value="">טוען את הרשימה…</option>
-          </select>
-          <p class="err" id="err-guest">נא לבחור שם מהרשימה</p>
+          <label for="name">השם שלך <span class="req">*</span></label>
+          <input type="text" id="name" name="name" autocomplete="name" list="guest-names"
+                 placeholder="מתחילים להקליד…" required>
+          <datalist id="guest-names"></datalist>
+          <p class="err" id="err-name">נשמח לדעת מי אתם 🙂</p>
           <div class="note" id="guest-note"></div>
         </div>
 
@@ -338,8 +348,8 @@ footer a{color:var(--clay-deep)}
           <fieldset>
             <legend>מגיע/ה? <span class="req">*</span></legend>
             <div class="choice">
-              <label><input type="radio" name="attending" value="כן" required><span>כן, אגיע! 🤍</span></label>
-              <label><input type="radio" name="attending" value="לא"><span>לא אוכל</span></label>
+              <label><input type="radio" name="attending" value="כן" required><span>כן, נגיע! 🤍</span></label>
+              <label><input type="radio" name="attending" value="לא"><span>לא נוכל</span></label>
             </div>
           </fieldset>
           <p class="err" id="err-attending">נא לבחור אחת מהאפשרויות</p>
@@ -349,24 +359,18 @@ footer a{color:var(--clay-deep)}
         <div class="collapse" id="yes-only">
           <div>
             <div class="field">
-              <fieldset>
-                <legend>הגבלות תזונה <span class="hint">(אפשר לבחור כמה)</span></legend>
-                <div class="chips">
-                  <label><input type="checkbox" name="diet" value="צמחוני"><span>צמחוני</span></label>
-                  <label><input type="checkbox" name="diet" value="טבעוני"><span>טבעוני</span></label>
-                  <label><input type="checkbox" name="diet" value="ללא גלוטן"><span>ללא גלוטן</span></label>
-                  <label><input type="checkbox" name="diet" value="אחר" id="diet-other"><span>אחר / אלרגיה</span></label>
-                </div>
-              </fieldset>
+              <label for="count-out">כמה אתם בסך הכל? <span class="hint">(כולל אותך)</span></label>
+              <div class="stepper">
+                <button type="button" id="plus" aria-label="הוספת אורח">+</button>
+                <output id="count-out" for="count">1</output>
+                <button type="button" id="minus" aria-label="הפחתת אורח" disabled>−</button>
+                <input type="hidden" name="count" id="count" value="1">
+              </div>
             </div>
 
-            <div class="collapse" id="other-only">
-              <div>
-                <div class="field">
-                  <label for="diet_other">מה ההגבלה?</label>
-                  <input type="text" id="diet_other" name="diet_other" placeholder="לדוגמה: אלרגיה לאגוזים, ללא לקטוז">
-                </div>
-              </div>
+            <div class="field">
+              <label>הגבלות תזונה <span class="hint">(לכל אחד בנפרד)</span></label>
+              <div id="party"></div>
             </div>
           </div>
         </div>
@@ -376,7 +380,7 @@ footer a{color:var(--clay-deep)}
           <textarea id="notes" name="notes" placeholder="משהו שכדאי שנדע?"></textarea>
         </div>
 
-        <button type="submit" class="submit" id="send" disabled>שליחת אישור</button>
+        <button type="submit" class="submit" id="send">שליחת אישור</button>
         <p class="err formerr" id="err-form">משהו השתבש בשליחה. אפשר לנסות שוב, או פשוט לשלוח לנו הודעה.</p>
       </form>
     </div>
@@ -423,6 +427,7 @@ const CONFIG = {
   calStart: "20270109T183000",
   calEnd:   "20270109T230000",
   calTitle: "מסיבת אירוסין",
+  maxGuests: 12,
 
   // למי לפנות אם מישהו לא מוצא את עצמו ברשימה
   // (בפורמט בינלאומי, בלי 0 בהתחלה: 972501234567)
@@ -456,21 +461,31 @@ $("#btn-cal").href =
   "&details=" + encodeURIComponent(CONFIG.nameA + " ו" + CONFIG.nameB + " · " + CONFIG.occasion);
 
 /* ==========================================================================
-   3) רשימת המוזמנים — טעינה, זיהוי, ומילוי תשובה קודמת
+   3) הטופס — שמות, מספר אורחים, והגבלות לכל אורח
    ========================================================================== */
 const form      = $("#rsvp");
-const guestSel  = $("#guest");
+const nameInput = $("#name");
 const guestNote = $("#guest-note");
 const yesOnly   = $("#yes-only");
-const otherOnly = $("#other-only");
 const sendBtn   = $("#send");
+const partyBox  = $("#party");
+const countIn   = $("#count");
+const countOut  = $("#count-out");
+const plus = $("#plus"), minus = $("#minus");
 
-let guests = [];
-let current = null;     // המוזמן שנבחר
-let hasPrev = false;    // האם כבר יש לו אישור קיים
+const DIETS = ["צמחוני", "טבעוני", "ללא גלוטן", "אלרגיה"];
+let inviteList = [];     // השמות מהגיליון, להשלמה אוטומטית בלבד
+let hasPrev = false;     // האם לשם הזה כבר יש אישור קיים
 
 function note(kind, html){ guestNote.className = "note show " + kind; guestNote.innerHTML = html; }
 function clearNote(){ guestNote.className = "note"; guestNote.innerHTML = ""; }
+function escapeHtml(str){
+  return String(str).replace(/[&<>"']/g, c =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+function normName(v){
+  return String(v || "").trim().replace(/\s+/g, " ").replace(/["'`׳״]/g, "").toLowerCase();
+}
 
 /** JSONP — Apps Script לא מחזיר כותרות CORS ל-GET, אז טוענים דרך <script> */
 function jsonp(params, timeoutMs = 10000){
@@ -486,112 +501,152 @@ function jsonp(params, timeoutMs = 10000){
   });
 }
 
-async function loadGuests(){
-  guestSel.disabled = true;
-  guestSel.innerHTML = '<option value="">טוען את הרשימה…</option>';
-  note("info", '<span class="spin"></span><span>טוענים את רשימת המוזמנים…</span>');
+/* ---------- כרטיס אורח ---------- */
+function guestCard(i){
+  const card = document.createElement("div");
+  card.className = "guest-card";
+  card.innerHTML =
+    '<div class="guest-head"><span class="num">' + (i + 1) + '</span>' +
+      '<span class="who">' + (i === 0 ? "את/ה" : "אורח/ת " + (i + 1)) + '</span></div>' +
+    (i === 0 ? "" :
+      '<input type="text" class="gname" data-g="name" placeholder="שם (לא חובה)" autocomplete="off">') +
+    '<div class="chips">' +
+      DIETS.map(d =>
+        '<label><input type="checkbox" class="chip-in" value="' + d + '">' +
+        '<span>' + (d === "אלרגיה" ? "אלרגיה / אחר" : d) + '</span></label>').join("") +
+    '</div>' +
+    '<div class="collapse allergy-wrap"><div>' +
+      '<input type="text" class="allergy" data-g="allergy" placeholder="מה האלרגיה או ההגבלה?">' +
+    '</div></div>';
 
-  try {
-    const r = await jsonp({ action: "guests" });
-    guests = r.guests || [];
-    if (!guests.length) throw new Error("empty");
-
-    // שמות שחוזרים פעמיים מקבלים את הקבוצה כדי להבדיל ביניהם
-    const seen = {};
-    guests.forEach(g => { seen[g.name] = (seen[g.name] || 0) + 1; });
-
-    guestSel.innerHTML = '<option value="">— בחרו שם —</option>';
-    guests.forEach(g => {
-      const o = document.createElement("option");
-      o.value = g.id;
-      o.textContent = (seen[g.name] > 1 && g.group) ? g.name + " · " + g.group : g.name;
-      guestSel.appendChild(o);
-    });
-    guestSel.disabled = false;
-    clearNote();
-
-  } catch (err) {
-    guestSel.innerHTML = '<option value="">לא הצלחנו לטעון את הרשימה</option>';
-    note("warn", '<span>😕</span><span>לא הצלחנו לטעון את רשימת המוזמנים. ' +
-      '<button type="button" id="retry" class="linkish">לנסות שוב</button> ' +
-      'או <a href="https://wa.me/' + CONFIG.contactPhone + '" target="_blank" rel="noopener">כתבו לנו</a>.</span>');
-    const retry = document.getElementById("retry");
-    if (retry) retry.addEventListener("click", loadGuests);
-  }
+  card.addEventListener("change", (e) => {
+    if (!e.target.classList.contains("chip-in")) return;
+    if (e.target.value === "אלרגיה") {
+      const wrap = card.querySelector(".allergy-wrap");
+      wrap.classList.toggle("open", e.target.checked);
+      if (e.target.checked) setTimeout(() => card.querySelector(".allergy").focus(), 220);
+      else card.querySelector(".allergy").value = "";
+    }
+  });
+  return card;
 }
 
-function resetAnswers(){
-  form.querySelectorAll("input[name=attending]").forEach(r => { r.checked = false; });
-  form.querySelectorAll("input[name=diet]").forEach(c => { c.checked = false; });
-  $("#diet_other").value = "";
-  $("#notes").value = "";
-  yesOnly.classList.remove("open");
-  otherOnly.classList.remove("open");
+function renderParty(){
+  const n = +countIn.value;
+  while (partyBox.children.length > n) partyBox.lastChild.remove();
+  while (partyBox.children.length < n) partyBox.appendChild(guestCard(partyBox.children.length));
 }
 
-function prefill(r){
-  const radio = form.querySelector('input[name=attending][value="' + r.attending + '"]');
-  if (radio) { radio.checked = true; yesOnly.classList.toggle("open", r.attending === "כן"); }
-  if (r.notes) $("#notes").value = r.notes;
+function renderCount(){
+  const n = +countIn.value;
+  countOut.textContent = n;
+  minus.disabled = n <= 1;
+  plus.disabled  = n >= CONFIG.maxGuests;
+  renderParty();
+}
+plus.addEventListener("click",  () => { countIn.value = Math.min(CONFIG.maxGuests, +countIn.value + 1); renderCount(); });
+minus.addEventListener("click", () => { countIn.value = Math.max(1, +countIn.value - 1); renderCount(); });
+renderCount();
 
-  // "ללא גלוטן, אחר: ללא לקטוז" → צ'יפים + שדה הטקסט
-  (r.diet || "").split(",").map(x => x.trim()).filter(Boolean).forEach(part => {
-    if (part.indexOf("אחר") === 0) {
-      $("#diet-other").checked = true;
-      otherOnly.classList.add("open");
-      const colon = part.indexOf(":");
-      if (colon > -1) $("#diet_other").value = part.slice(colon + 1).trim();
-    } else {
-      const box = form.querySelector('input[name=diet][value="' + part + '"]');
+/* ---------- קריאה וכתיבה של כרטיסי האורחים ---------- */
+function readParty(){
+  return [...partyBox.children].map((card, i) => {
+    const nameEl = card.querySelector('[data-g="name"]');
+    return {
+      name: i === 0 ? nameInput.value.trim() : (nameEl ? nameEl.value.trim() : ""),
+      diet: [...card.querySelectorAll(".chip-in:checked")].map(c => c.value).join(", "),
+      allergy: card.querySelector(".allergy").value.trim()
+    };
+  });
+}
+
+function fillParty(party){
+  countIn.value = Math.min(Math.max(party.length, 1), CONFIG.maxGuests);
+  renderCount();
+  [...partyBox.children].forEach((card, i) => {
+    const g = party[i]; if (!g) return;
+    const nameEl = card.querySelector('[data-g="name"]');
+    if (nameEl && g.name) nameEl.value = g.name;
+    (g.diet || "").split(",").map(x => x.trim()).filter(Boolean).forEach(d => {
+      const box = [...card.querySelectorAll(".chip-in")].filter(c => c.value === d)[0];
       if (box) box.checked = true;
+    });
+    if (g.allergy) {
+      const box = [...card.querySelectorAll(".chip-in")].filter(c => c.value === "אלרגיה")[0];
+      if (box) box.checked = true;
+      card.querySelector(".allergy-wrap").classList.add("open");
+      card.querySelector(".allergy").value = g.allergy;
     }
   });
 }
 
-guestSel.addEventListener("change", async () => {
-  current = guests.filter(g => g.id === guestSel.value)[0] || null;
-  hasPrev = false;
-  resetAnswers();
+function resetAnswers(){
+  form.querySelectorAll("input[name=attending]").forEach(r => { r.checked = false; });
+  yesOnly.classList.remove("open");
+  countIn.value = 1;
+  partyBox.innerHTML = "";
+  renderCount();
+  $("#notes").value = "";
   sendBtn.textContent = "שליחת אישור";
+  hasPrev = false;
+}
 
-  if (!current) { clearNote(); sendBtn.disabled = true; return; }
-
-  hideErr("guest");
-  sendBtn.disabled = false;
-  try { localStorage.setItem("rsvp-guest", current.id); } catch (e) {}
-
-  note("info", '<span class="spin"></span><span>רגע…</span>');
+/* ---------- רשימת המוזמנים: השלמה אוטומטית בלבד, לא חסימה ---------- */
+async function loadGuestNames(){
   try {
-    const r = await jsonp({ action: "lookup", id: current.id });
+    const r = await jsonp({ action: "guests" });
+    inviteList = r.guests || [];
+    const dl = $("#guest-names");
+    dl.innerHTML = "";
+    inviteList.forEach(g => {
+      const o = document.createElement("option");
+      o.value = g.name;
+      dl.appendChild(o);
+    });
+  } catch (err) {
+    inviteList = [];   // בלי רשימה פשוט אין השלמה — הטופס ממשיך לעבוד
+  }
+}
+
+let nameTimer = null;
+nameInput.addEventListener("input", () => {
+  hideErr("name");
+  clearTimeout(nameTimer);
+  const typed = nameInput.value.trim();
+  if (typed.length < 2) { clearNote(); return; }
+  nameTimer = setTimeout(() => checkName(typed), 700);
+});
+
+async function checkName(typed){
+  const known = inviteList.filter(g => normName(g.name) === normName(typed))[0];
+
+  try {
+    const r = await jsonp({ action: "lookup", name: typed });
     if (r.found && r.rsvp) {
       hasPrev = true;
-      prefill(r.rsvp);
+      const radio = form.querySelector('input[name=attending][value="' + r.rsvp.attending + '"]');
+      if (radio) { radio.checked = true; yesOnly.classList.toggle("open", r.rsvp.attending === "כן"); }
+      if (r.rsvp.attending === "כן" && r.rsvp.party && r.rsvp.party.length) fillParty(r.rsvp.party);
+      if (r.rsvp.notes) $("#notes").value = r.rsvp.notes;
       sendBtn.textContent = "עדכון האישור";
       const what = r.rsvp.attending === "כן" ? "אישרת הגעה" : "עדכנת שלא תוכל/י להגיע";
       note("info", '<span>↻</span><span>כבר ' + what +
         '. מילאנו את מה שענית — אפשר לשנות ולשלוח שוב.</span>');
-    } else {
-      note("ok", '<span>👋</span><span>היי <b>' + escapeHtml(current.name) + '</b>, מצאנו אותך ברשימה.</span>');
+      return;
     }
-  } catch (err) {
-    clearNote();   // כשל רשת לא יחסום אף אחד מלאשר
-  }
-});
+  } catch (err) { /* כשל רשת לא יחסום אף אחד */ }
 
-function escapeHtml(str){
-  return String(str).replace(/[&<>"']/g, c =>
-    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  hasPrev = false;
+  sendBtn.textContent = "שליחת אישור";
+  if (known) note("ok", '<span>👋</span><span>היי <b>' + escapeHtml(known.name) + '</b>, מצאנו אותך ברשימה.</span>');
+  else clearNote();
 }
 
-// פתיחת שדות לפי התשובות
+// פתיחת החלק של המגיעים
 form.addEventListener("change", (e) => {
   if (e.target.name === "attending") {
     yesOnly.classList.toggle("open", e.target.value === "כן");
     hideErr("attending");
-  }
-  if (e.target.id === "diet-other") {
-    otherOnly.classList.toggle("open", e.target.checked);
-    if (e.target.checked) setTimeout(() => $("#diet_other").focus(), 220);
   }
 });
 
@@ -601,7 +656,7 @@ const hideErr = (k) => $("#err-" + k).classList.remove("show");
 
 function validate(){
   let ok = true;
-  if (!current) { showErr("guest"); ok = false; }
+  if (nameInput.value.trim().length < 2) { showErr("name"); ok = false; }
   if (!form.querySelector("input[name=attending]:checked")) { showErr("attending"); ok = false; }
   if (!ok) {
     const first = form.querySelector(".err.show");
@@ -623,38 +678,22 @@ form.addEventListener("submit", async (e) => {
   sendBtn.textContent = "שולח…";
 
   const attending = form.querySelector("input[name=attending]:checked").value;
-  const otherText = $("#diet_other").value.trim();
-  const dietStr = [...form.querySelectorAll("input[name=diet]:checked")]
-    .map(c => c.value)
-    .map(d => (d === "אחר" && otherText) ? "אחר: " + otherText : d)
-    .join(", ");
 
   // form-urlencoded בכוונה: כך הדפדפן לא שולח preflight ו-Apps Script עונה כמו שצריך
   const body = new URLSearchParams({
-    id:        current.id,
+    name:      nameInput.value.trim(),
     attending: attending,
-    diet:      attending === "כן" ? dietStr : "",
+    party:     attending === "כן" ? JSON.stringify(readParty()) : "[]",
     notes:     $("#notes").value.trim(),
     website:   form.website.value,          // מלכודת ספאם
     source:    "אתר"
   });
 
   try {
-    const res  = await fetch(CONFIG.scriptUrl, { method: "POST", body });
-    const data = await res.json().catch(() => ({ result: "saved" }));
-
-    if (data.result === "not invited") {
-      sendBtn.disabled = false;
-      sendBtn.textContent = label;
-      note("warn", '<span>😕</span><span>השם הזה כבר לא ברשימה. ' +
-        '<a href="https://wa.me/' + CONFIG.contactPhone + '" target="_blank" rel="noopener">כתבו לנו</a>.</span>');
-      guestNote.scrollIntoView({ behavior: "smooth", block: "center" });
-      return;
-    }
+    await fetch(CONFIG.scriptUrl, { method: "POST", body });
     succeed(attending);
-
   } catch (err) {
-    // גיבוי: שליחה "עיוורת" — השורה נרשמת גם אם אי אפשר לקרוא את התשובה
+    // גיבוי: שליחה "עיוורת" — השורות נרשמות גם אם אי אפשר לקרוא את התשובה
     try {
       await fetch(CONFIG.scriptUrl, { method: "POST", mode: "no-cors", body });
       succeed(attending);
@@ -667,14 +706,17 @@ form.addEventListener("submit", async (e) => {
 });
 
 function succeed(attending){
+  try { localStorage.setItem("rsvp-name", nameInput.value.trim()); } catch (e) {}
   $("#form-view").style.display = "none";
   $("#done-view").classList.add("show");
   if (attending === "כן") {
-    $("#done-title").textContent = "מחכים לך! 🤍";
-    $("#done-text").textContent = "רשמנו אותך. נתראה ב־" + CONFIG.dateText.replace(/^.*?,\s*/, "") + ".";
+    const n = +countIn.value;
+    $("#done-title").textContent = "מחכים לכם! 🤍";
+    $("#done-text").textContent = "רשמנו " + (n > 1 ? n + " אורחים" : "אותך") +
+      ". נתראה ב־" + CONFIG.dateText.replace(/^.*?,\s*/, "") + ".";
   } else {
-    $("#done-title").textContent = "תודה שעדכנת";
-    $("#done-text").textContent = "חבל שלא תוכל/י להגיע — נחגוג יחד בהזדמנות אחרת ❤";
+    $("#done-title").textContent = "תודה שעדכנתם";
+    $("#done-text").textContent = "חבל שלא תוכלו להגיע — נחגוג יחד בהזדמנות אחרת ❤";
   }
   $("#done-view").scrollIntoView({ behavior: "smooth", block: "center" });
 }
@@ -684,17 +726,14 @@ $("#again").addEventListener("click", () => {
   $("#form-view").style.display = "";
   sendBtn.disabled = false;
   sendBtn.textContent = hasPrev ? "עדכון האישור" : "שליחת אישור";
-  guestSel.focus();
+  nameInput.focus();
 });
 
-/* טעינה ראשונה — ואם כבר אישרת מהמכשיר הזה, נבחר אותך אוטומטית */
-loadGuests().then(() => {
+/* טעינה ראשונה */
+loadGuestNames().then(() => {
   try {
-    const saved = localStorage.getItem("rsvp-guest");
-    if (saved && guests.some(g => g.id === saved)) {
-      guestSel.value = saved;
-      guestSel.dispatchEvent(new Event("change"));
-    }
+    const saved = localStorage.getItem("rsvp-name");
+    if (saved) { nameInput.value = saved; checkName(saved); }
   } catch (e) {}
 });
 </script>

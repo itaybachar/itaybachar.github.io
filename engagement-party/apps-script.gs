@@ -1,93 +1,91 @@
 /**
  * אישורי הגעה · מסיבת אירוסין
  * ---------------------------------------------------------------
- * מדביקים את הקובץ הזה ב-Extensions → Apps Script של הגיליון,
- * ואז Deploy → New deployment → Web app.
+ * מדביקים ב-Extensions → Apps Script של הגיליון,
+ * ואז Deploy → New deployment → Web app ("Anyone").
  *
- * לשוניות בגיליון:
+ * המודל: שורה לכל אורח, לא לכל טופס.
+ * מי שמאשר עבור 3 אנשים יוצר 3 שורות עם אותו "קוד אישור",
+ * כל אחת עם ההגבלות התזונתיות שלה. ככה הספירה לקייטרינג היא פשוט
+ * ספירת שורות, בלי לפענח טקסט.
+ *
+ *   אישורי הגעה · A תאריך · B קוד · C שם המאשר · D שם האורח
+ *                 E מגיע · F תזונה · G אלרגיה · H הערות
  *   מוזמנים     · A מזהה · B שם · C קבוצה · D סטטוס · E תזונה · F תאריך
- *   אישורי הגעה · A תאריך · B מזהה · C שם · D מגיע · E תזונה · F הערות · G מקור
  *
- * הזיהוי הוא לפי עמודת המזהה (g01, g02...), לא לפי השם ולא לפי מספר השורה.
- * אפשר למיין את הלשונית, לשנות שמות ולהוסיף מוזמנים בלי לשבור אישורים קיימים.
+ * רשימת המוזמנים היא השלמה אוטומטית ורשימת מעקב בלבד — היא לא חוסמת
+ * אף אחד. מי שלא ברשימה פשוט מקליד את שמו ומאשר.
  */
 
 const RSVP_SHEET  = 'אישורי הגעה';
 const GUEST_SHEET = 'מוזמנים';
 
-// רוצה מייל על כל אישור? שימו כאן כתובת (ריק = בלי מיילים)
-// אל תמלאו את זה בקובץ שבריפו הציבורי — למלא בעורך של Apps Script
+// רוצה מייל על כל אישור? למלא בעורך של Apps Script (לא בקובץ שבריפו הציבורי)
 const NOTIFY_EMAIL = '';
 
 /* ============================================================
-   GET · הרשימה לבחירה, ופרטי מוזמן יחיד  (JSONP)
+   GET · רשימת שמות להשלמה, וחיפוש אישור קודם לפי שם
    ============================================================ */
 function doGet(e) {
   const p = (e && e.parameter) || {};
 
   if (p.action === 'guests') {
-    // לרשימה הפתוחה מחזירים רק מה שצריך כדי לצייר את התפריט
-    return reply(p.callback, {
-      guests: readGuests().map(g => ({
-        id: g.id, name: g.name, group: g.group, replied: g.status !== '' && g.status !== 'טרם אישר/ה'
-      }))
-    });
+    return reply(p.callback, { guests: readGuests().map(g => ({ name: g.name, group: g.group })) });
   }
 
   if (p.action === 'lookup') {
-    const guest = findGuest(String(p.id || ''));
-    if (!guest) return reply(p.callback, { found: false });
-    const prev = findRsvp(guest.id);
-    return reply(p.callback, {
-      found: true, name: guest.name, group: guest.group,
-      rsvp: prev ? { attending: prev.attending, diet: prev.diet, notes: prev.notes } : null
-    });
+    const prev = findSubmission(normalizeName(p.name));
+    return reply(p.callback, prev ? { found: true, rsvp: prev } : { found: false });
   }
 
   return reply(p.callback, { ok: true, message: 'RSVP endpoint is live' });
 }
 
 /* ============================================================
-   POST · שמירת אישור
+   POST · שמירת אישור (שורה לכל אורח)
    ============================================================ */
 function doPost(e) {
   try {
     const d = (e && e.parameter) || {};
+    if (d.website) return reply(null, { result: 'spam' });   // מלכודת ספאם
 
-    // מלכודת ספאם: בוט ימלא את השדה הזה, אדם לעולם לא יראה אותו
-    if (d.website) return reply(null, { result: 'spam' });
-
-    // המזהה הוא השער: מי שאינו ברשימה לא יכול לאשר
-    const guest = findGuest(String(d.id || ''));
-    if (!guest) return reply(null, { result: 'not invited' });
-
+    const name = String(d.name || '').trim();
     const attending = String(d.attending || '').trim();
-    if (attending !== 'כן' && attending !== 'לא') {
-      return reply(null, { result: 'missing fields' });
-    }
+    if (!name) return reply(null, { result: 'missing name' });
+    if (attending !== 'כן' && attending !== 'לא') return reply(null, { result: 'missing fields' });
 
-    const diet  = attending === 'כן' ? String(d.diet || '').trim() : '';
+    let party = [];
+    try { party = JSON.parse(d.party || '[]'); } catch (err) { party = []; }
+    if (attending !== 'כן') party = [];
+
     const notes = String(d.notes || '').trim();
+    const key   = normalizeName(name);
+    const now   = new Date();
 
-    // השם נלקח מהגיליון ולא מהדפדפן, כדי שאי אפשר יהיה לשלוח שם אחר
-    const row = [new Date(), guest.id, guest.name, attending, diet, notes,
-                 String(d.source || '').trim()];
+    // אותו שם ששולח שוב = מחיקת השורות הקודמות שלו וכתיבה מחדש
+    const code = removeSubmission(key) || ('r' + now.getTime().toString(36));
 
-    const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(RSVP_SHEET);
-    const existing = findRsvp(guest.id);
-    if (existing) {
-      sheet.getRange(existing.row, 1, 1, row.length).setValues([row]);
+    const rows = [];
+    if (attending === 'כן') {
+      const list = party.length ? party : [{ name: name, diet: '', allergy: '' }];
+      list.forEach((g, i) => {
+        rows.push([now, code, name,
+          String(g.name || '').trim() || (i === 0 ? name : 'אורח/ת ' + (i + 1)),
+          'כן', String(g.diet || '').trim(), String(g.allergy || '').trim(),
+          i === 0 ? notes : '']);
+      });
     } else {
-      sheet.appendRow(row);
+      rows.push([now, code, name, name, 'לא', '', '', notes]);
     }
 
-    // מסמנים ברשימת המוזמנים — זו רשימת המעקב
-    SpreadsheetApp.getActiveSpreadsheet().getSheetByName(GUEST_SHEET)
-      .getRange(guest.row, 4, 1, 3)
-      .setValues([[attending === 'כן' ? 'אישר/ה' : 'לא מגיע/ה', diet, new Date()]]);
+    SpreadsheetApp.getActiveSpreadsheet().getSheetByName(RSVP_SHEET)
+      .getRange(getSheet(RSVP_SHEET).getLastRow() + 1, 1, rows.length, 8)
+      .setValues(rows);
 
-    notify(row, !!existing);
-    return reply(null, { result: 'saved', updated: !!existing });
+    markGuest(key, attending, rows.length);
+    notify(name, attending, rows, notes);
+
+    return reply(null, { result: 'saved', code: code, guests: rows.length });
 
   } catch (err) {
     console.error(err);
@@ -98,64 +96,88 @@ function doPost(e) {
 /* ============================================================
    עזר
    ============================================================ */
+function getSheet(n) { return SpreadsheetApp.getActiveSpreadsheet().getSheetByName(n); }
+
+/** משווים שמות בלי רווחים כפולים, בלי גרשיים ובלי הבדלי אותיות */
+function normalizeName(v) {
+  return String(v == null ? '' : v).trim().replace(/\s+/g, ' ')
+    .replace(/["'`׳״]/g, '').toLowerCase();
+}
+
 function readGuests() {
-  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(GUEST_SHEET);
+  const sheet = getSheet(GUEST_SHEET);
   const last = sheet.getLastRow();
   if (last < 2) return [];
   return sheet.getRange(2, 1, last - 1, 4).getValues()
-    .map((r, i) => ({
-      row: i + 2,
-      id: String(r[0]).trim(),
-      name: String(r[1]).trim(),
-      group: String(r[2]).trim(),
-      status: String(r[3]).trim()
-    }))
-    .filter(g => g.id && g.name);
+    .map((r, i) => ({ row: i + 2, id: String(r[0]).trim(), name: String(r[1]).trim(),
+                      group: String(r[2]).trim() }))
+    .filter(g => g.name);
 }
 
-function findGuest(id) {
-  if (!id) return null;
-  const guests = readGuests();
-  for (let i = 0; i < guests.length; i++) {
-    if (guests[i].id === id) return guests[i];
-  }
-  return null;
-}
-
-function findRsvp(id) {
-  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(RSVP_SHEET);
+/** מחזיר את האישור הקודם של אותו שם, כדי למלא מראש את הטופס */
+function findSubmission(key) {
+  if (!key) return null;
+  const sheet = getSheet(RSVP_SHEET);
   const last = sheet.getLastRow();
   if (last < 2) return null;
-  const values = sheet.getRange(2, 1, last - 1, 6).getValues();
-  for (let i = 0; i < values.length; i++) {
-    if (String(values[i][1]).trim() === id) {
-      return {
-        row: i + 2, name: String(values[i][2]),
-        attending: String(values[i][3]), diet: String(values[i][4]),
-        notes: String(values[i][5])
-      };
+
+  const values = sheet.getRange(2, 1, last - 1, 8).getValues();
+  const mine = values.filter(r => normalizeName(r[2]) === key);
+  if (!mine.length) return null;
+
+  return {
+    name: String(mine[0][2]),
+    attending: String(mine[0][4]),
+    notes: String(mine[0][7] || ''),
+    party: mine.map(r => ({ name: String(r[3]), diet: String(r[5]), allergy: String(r[6]) }))
+  };
+}
+
+/** מוחק את השורות של אותו שם ומחזיר את הקוד שלהן, אם היו */
+function removeSubmission(key) {
+  const sheet = getSheet(RSVP_SHEET);
+  const last = sheet.getLastRow();
+  if (last < 2) return null;
+
+  const values = sheet.getRange(2, 1, last - 1, 3).getValues();
+  let code = null;
+  for (let i = values.length - 1; i >= 0; i--) {
+    if (normalizeName(values[i][2]) === key) {
+      code = String(values[i][1]);
+      sheet.deleteRow(i + 2);
     }
   }
-  return null;
+  return code;
 }
 
-function notify(row, isUpdate) {
+/** אם השם מופיע ברשימת המוזמנים — מסמנים אותו כמי שענה */
+function markGuest(key, attending, count) {
+  const guests = readGuests();
+  for (let i = 0; i < guests.length; i++) {
+    if (normalizeName(guests[i].name) === key) {
+      getSheet(GUEST_SHEET).getRange(guests[i].row, 4, 1, 3).setValues([[
+        attending === 'כן' ? 'אישר/ה' : 'לא מגיע/ה',
+        attending === 'כן' ? count + ' אורחים' : '',
+        new Date()
+      ]]);
+      return;
+    }
+  }
+}
+
+function notify(name, attending, rows, notes) {
   if (!NOTIFY_EMAIL) return;
-  const verb = isUpdate ? 'עדכן/ה' : 'אישר/ה';
-  MailApp.sendEmail(NOTIFY_EMAIL, 'אישור הגעה: ' + row[2],
-    row[2] + ' ' + verb + ' הגעה\n\n' +
-    'מגיע/ה: ' + row[3] + '\n' +
-    'תזונה: ' + (row[4] || '—') + '\n' +
-    'הערות: ' + (row[5] || '—'));
+  const lines = rows.map(r => '· ' + r[3] + (r[5] ? ' — ' + r[5] : '') + (r[6] ? ' (' + r[6] + ')' : ''));
+  MailApp.sendEmail(NOTIFY_EMAIL, 'אישור הגעה: ' + name,
+    name + (attending === 'כן' ? ' אישר/ה הגעה' : ' לא מגיע/ה') + '\n\n' +
+    lines.join('\n') + (notes ? '\n\nהערות: ' + notes : ''));
 }
 
-/** JSONP כשיש callback תקין, אחרת JSON רגיל */
 function reply(callback, obj) {
   const json = JSON.stringify(obj);
   if (callback && /^[A-Za-z0-9_]{1,40}$/.test(callback)) {
     return ContentService.createTextOutput(callback + '(' + json + ')')
       .setMimeType(ContentService.MimeType.JAVASCRIPT);
   }
-  return ContentService.createTextOutput(json)
-    .setMimeType(ContentService.MimeType.JSON);
+  return ContentService.createTextOutput(json).setMimeType(ContentService.MimeType.JSON);
 }
