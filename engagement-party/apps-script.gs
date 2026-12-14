@@ -49,7 +49,7 @@ function doPost(e) {
     const d = (e && e.parameter) || {};
     if (d.website) return reply(null, { result: 'spam' });   // מלכודת ספאם
 
-    const name = String(d.name || '').trim();
+    const name = String(d.name || '').trim().replace(/\s+/g, ' ');
     const attending = String(d.attending || '').trim();
     if (!name) return reply(null, { result: 'missing name' });
     if (attending !== 'כן' && attending !== 'לא') return reply(null, { result: 'missing fields' });
