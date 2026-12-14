@@ -407,7 +407,7 @@ footer a{color:var(--clay-deep)}
    ========================================================================== */
 const CONFIG = {
   // ← הדביקו כאן את כתובת ה-Web App מ-Apps Script (מסתיימת ב-/exec)
-  scriptUrl: "PASTE_YOUR_APPS_SCRIPT_URL_HERE",
+  scriptUrl: "https://script.google.com/macros/s/AKfycbxyxoRj4Lf3uNhBb7pC2ZnQxzIzot0Om9jFQeTkNatHlKtRq4Ux1VldXnQ6eks6QySujA/exec",
 
   nameA:    "נגה",
   nameB:    "איתי",
@@ -415,9 +415,10 @@ const CONFIG = {
   occasion: "חוגגים אירוסין",
   footer:   "מחכים לראותכם 🤍",
 
-  venue:    "מקום בלב, רעננה",
-  // כתובת מלאה לניווט (ככל שתהיה מדויקת יותר, כך הניווט טוב יותר)
-  venueSearch: "מקום בלב רעננה",
+  venue:        "מקום בלב, רעננה",
+  venueAddress: "בנימין וולפוביץ׳ 13",
+  // מה שנשלח לוויז ולגוגל מפות
+  venueSearch:  "מקום בלב, בנימין וולפוביץ׳ 13, רעננה",
 
   dateText: "שבת, 9 בינואר 2027",
   timeText: "18:30",
@@ -429,15 +430,18 @@ const CONFIG = {
   calTitle: "מסיבת אירוסין",
   maxGuests: 12,
 
-  // למי לפנות אם מישהו לא מוצא את עצמו ברשימה
-  // (בפורמט בינלאומי, בלי 0 בהתחלה: 972501234567)
-  contactPhone: "972500000000"
+  // למי לפנות אם משהו לא עובד (פורמט בינלאומי, בלי + ובלי 0 בהתחלה)
+  contactPhone: "12018736296"
 };
 
 /* ==========================================================================
    2) הרכבת הדף מההגדרות
    ========================================================================== */
 const $ = (s) => document.querySelector(s);
+function escapeHtml(str){
+  return String(str).replace(/[&<>"']/g, c =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
 const setText = (sel, val) => { const el = $(sel); if (el) el.textContent = val; };
 
 setText("#cfg-name-a", CONFIG.nameA);
@@ -446,7 +450,8 @@ setText("#cfg-eyebrow", CONFIG.eyebrow);
 setText("#cfg-occasion", CONFIG.occasion);
 setText("#cfg-date", CONFIG.dateText);
 setText("#cfg-time", CONFIG.timeText);
-setText("#cfg-venue", CONFIG.venue);
+$("#cfg-venue").innerHTML = escapeHtml(CONFIG.venue) +
+  (CONFIG.venueAddress ? '<br><small>' + escapeHtml(CONFIG.venueAddress) + '</small>' : "");
 setText("#cfg-deadline", CONFIG.deadline);
 setText("#cfg-footer", CONFIG.footer);
 document.title = CONFIG.nameA + " ו" + CONFIG.nameB + " · אישור הגעה";
@@ -479,10 +484,6 @@ let hasPrev = false;     // האם לשם הזה כבר יש אישור קיים
 
 function note(kind, html){ guestNote.className = "note show " + kind; guestNote.innerHTML = html; }
 function clearNote(){ guestNote.className = "note"; guestNote.innerHTML = ""; }
-function escapeHtml(str){
-  return String(str).replace(/[&<>"']/g, c =>
-    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-}
 function normName(v){
   return String(v || "").trim().replace(/\s+/g, " ").replace(/["'`׳״]/g, "").toLowerCase();
 }
