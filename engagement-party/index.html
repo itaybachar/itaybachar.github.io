@@ -32,8 +32,8 @@
   --cream-deep:#F3EBE1;
   --ink:#2C2622;
   --ink-soft:#6B6158;
-  --clay:#B0765C;
-  --clay-deep:#95604A;
+  --wine:#7D2B3E;
+  --wine-deep:#5F1F2E;
   --sage:#7E8C72;
   --line:#E2D7C9;
   --white:#FFFEFC;
@@ -63,7 +63,7 @@ body::before{
   position:fixed;
   inset:0;
   background:
-    radial-gradient(60% 40% at 50% 0%,rgba(176,118,92,.07),transparent 70%),
+    radial-gradient(60% 40% at 50% 0%,rgba(125,43,62,.07),transparent 70%),
     radial-gradient(50% 35% at 10% 95%,rgba(126,140,114,.08),transparent 70%);
   pointer-events:none;
   z-index:0;
@@ -85,11 +85,11 @@ body::before{
   display:grid;place-items:center;
   background:linear-gradient(180deg,var(--white),transparent);
 }
-.arch svg{width:34px;height:34px;color:var(--clay);opacity:.85}
+.arch svg{width:34px;height:34px;color:var(--wine);opacity:.85}
 
 .eyebrow{
   font-size:13px;letter-spacing:.22em;text-transform:none;
-  color:var(--clay);font-weight:600;margin:0 0 18px;
+  color:var(--wine);font-weight:600;margin:0 0 18px;
 }
 
 .names{
@@ -100,7 +100,7 @@ body::before{
   margin:0 0 6px;
   letter-spacing:-.01em;
 }
-.names .amp{color:var(--clay);font-weight:300;display:block;font-size:.52em;margin:6px 0}
+.names .amp{color:var(--wine);font-weight:300;display:block;font-size:.52em;margin:6px 0}
 
 .occasion{
   font-family:var(--serif);
@@ -110,7 +110,7 @@ body::before{
 
 .divider{display:flex;align-items:center;gap:14px;margin:28px 0}
 .divider::before,.divider::after{content:"";height:1px;background:var(--line);flex:1}
-.divider i{width:5px;height:5px;background:var(--clay);transform:rotate(45deg);opacity:.6}
+.divider i{width:5px;height:5px;background:var(--wine);transform:rotate(45deg);opacity:.6}
 
 /* ========================================================================
    פרטי האירוע
@@ -118,7 +118,7 @@ body::before{
 .details{display:grid;gap:2px;background:var(--line);border:1px solid var(--line);
   border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
 .detail{display:flex;align-items:center;gap:14px;padding:16px 18px;background:var(--white)}
-.detail svg{width:19px;height:19px;flex:none;color:var(--clay)}
+.detail svg{width:19px;height:19px;flex:none;color:var(--wine)}
 .detail dt{font-size:13px;color:var(--ink-soft);margin:0 0 1px}
 .detail dd{margin:0;font-weight:600;font-size:16.5px}
 .detail dd small{font-weight:400;color:var(--ink-soft)}
@@ -130,7 +130,7 @@ body::before{
   background:var(--white);color:var(--ink);text-decoration:none;
   font-size:14.5px;font-weight:600;transition:.18s ease;
 }
-.btn-ghost:hover{border-color:var(--clay);color:var(--clay-deep);transform:translateY(-1px)}
+.btn-ghost:hover{border-color:var(--wine);color:var(--wine-deep);transform:translateY(-1px)}
 .btn-ghost svg{width:17px;height:17px}
 
 /* ========================================================================
@@ -145,16 +145,28 @@ body::before{
 
 .field{margin-bottom:18px}
 .field > label,legend{display:block;font-size:14px;font-weight:600;margin-bottom:8px;padding:0}
-.req{color:var(--clay)}
+.req{color:var(--wine)}
 .hint{font-weight:400;color:var(--ink-soft);font-size:13px}
+
+/* השלמה אוטומטית לשם */
+.ac{position:relative}
+.ac-list{position:absolute;top:calc(100% + 6px);inset-inline:0;z-index:30;
+  margin:0;padding:6px;list-style:none;background:var(--white);
+  border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow-lift);
+  max-height:238px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.ac-list[hidden]{display:none}
+.ac-list li{padding:11px 13px;border-radius:9px;cursor:pointer;font-size:15.5px;
+  transition:background .12s ease}
+.ac-list li:hover,.ac-list li[aria-selected="true"]{
+  background:rgba(125,43,62,.09);color:var(--wine-deep);font-weight:600}
 
 /* מונה אורחים */
 .stepper{display:flex;align-items:center;gap:6px;width:max-content;
   border:1px solid var(--line);border-radius:13px;background:var(--cream);padding:5px}
 .stepper button{width:42px;height:42px;border:0;border-radius:9px;background:var(--white);
-  color:var(--clay-deep);font-size:21px;line-height:1;cursor:pointer;
+  color:var(--wine-deep);font-size:21px;line-height:1;cursor:pointer;
   box-shadow:0 1px 2px rgba(44,38,34,.07);transition:.15s ease}
-.stepper button:hover:not(:disabled){background:var(--clay);color:#fff}
+.stepper button:hover:not(:disabled){background:var(--wine);color:#fff}
 .stepper button:disabled{opacity:.35;cursor:not-allowed}
 .stepper output{min-width:46px;text-align:center;font-size:19px;font-weight:700;
   font-variant-numeric:tabular-nums}
@@ -163,7 +175,7 @@ body::before{
 .guest-card{border:1px solid var(--line);border-radius:14px;padding:14px 14px 4px;
   background:var(--cream);margin-bottom:10px;animation:fade .25s ease both}
 .guest-head{display:flex;align-items:center;gap:9px;margin-bottom:11px}
-.guest-head .num{width:23px;height:23px;border-radius:50%;background:var(--clay);
+.guest-head .num{width:23px;height:23px;border-radius:50%;background:var(--wine);
   color:#fff;font-size:12.5px;font-weight:700;display:grid;place-items:center;flex:none}
 .guest-head .who{font-size:14.5px;font-weight:700}
 .guest-card .gname{margin-bottom:11px;background:var(--white)}
@@ -182,8 +194,8 @@ input[type=text],textarea{
 }
 input::placeholder,textarea::placeholder{color:#B3A696}
 input:focus,textarea:focus{
-  outline:none;border-color:var(--clay);background:var(--white);
-  box-shadow:0 0 0 3px rgba(176,118,92,.13);
+  outline:none;border-color:var(--wine);background:var(--white);
+  box-shadow:0 0 0 3px rgba(125,43,62,.13);
 }
 textarea{resize:vertical;min-height:84px}
 fieldset{border:0;padding:0;margin:0}
@@ -198,9 +210,9 @@ fieldset{border:0;padding:0;margin:0}
 }
 .choice input{position:absolute;opacity:0;width:0;height:0}
 .choice label:hover{border-color:#CDBCA8}
-.choice input:focus-visible + span{outline:2px solid var(--clay);outline-offset:4px;border-radius:4px}
+.choice input:focus-visible + span{outline:2px solid var(--wine);outline-offset:4px;border-radius:4px}
 .choice label:has(input:checked){
-  border-color:var(--clay);background:rgba(176,118,92,.08);color:var(--clay-deep);
+  border-color:var(--wine);background:rgba(125,43,62,.08);color:var(--wine-deep);
 }
 .choice label:has(input[value="לא"]:checked){
   border-color:var(--ink-soft);background:rgba(107,97,88,.07);color:var(--ink-soft);
@@ -233,7 +245,7 @@ fieldset{border:0;padding:0;margin:0}
 @keyframes fade{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
 .note b{font-weight:700}
 .note.ok{background:rgba(126,140,114,.13);color:#4F5B45}
-.note.info{background:rgba(176,118,92,.10);color:var(--clay-deep)}
+.note.info{background:rgba(44,38,34,.05);color:var(--ink-soft)}
 .note.warn{background:rgba(166,75,53,.09);color:#8C3F2C}
 .note a{color:inherit;font-weight:700}
 .note .spin{width:14px;height:14px;border:2px solid currentColor;border-top-color:transparent;
@@ -245,10 +257,10 @@ fieldset{border:0;padding:0;margin:0}
 
 .submit{
   width:100%;margin-top:6px;padding:17px;border:0;border-radius:13px;
-  background:var(--clay);color:#fff;font:inherit;font-size:17px;font-weight:700;
+  background:var(--wine);color:#fff;font:inherit;font-size:17px;font-weight:700;
   cursor:pointer;box-shadow:var(--shadow);transition:.18s ease;
 }
-.submit:hover:not(:disabled){background:var(--clay-deep);box-shadow:var(--shadow-lift);transform:translateY(-1px)}
+.submit:hover:not(:disabled){background:var(--wine-deep);box-shadow:var(--shadow-lift);transform:translateY(-1px)}
 .submit:disabled{opacity:.6;cursor:wait;transform:none}
 
 .err{color:#A64B35;font-size:13.5px;margin-top:7px;display:none}
@@ -268,11 +280,11 @@ fieldset{border:0;padding:0;margin:0}
 .done .mark svg{width:30px;height:30px}
 .done h2{font-family:var(--serif);font-weight:400;font-size:29px;margin:0 0 8px}
 .done p{color:var(--ink-soft);margin:0 0 22px}
-.done .again{background:none;border:0;color:var(--clay-deep);font:inherit;
+.done .again{background:none;border:0;color:var(--wine-deep);font:inherit;
   font-size:14.5px;text-decoration:underline;cursor:pointer;padding:6px}
 
 footer{text-align:center;margin-top:30px;color:var(--ink-soft);font-size:13.5px}
-footer a{color:var(--clay-deep)}
+footer a{color:var(--wine-deep)}
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media (max-width:380px){.actions{grid-template-columns:1fr}}
@@ -337,9 +349,13 @@ footer a{color:var(--clay-deep)}
 
         <div class="field">
           <label for="name">השם שלך <span class="req">*</span></label>
-          <input type="text" id="name" name="name" autocomplete="name" list="guest-names"
-                 placeholder="מתחילים להקליד…" required>
-          <datalist id="guest-names"></datalist>
+          <div class="ac">
+            <input type="text" id="name" name="name" autocomplete="off" required
+                   placeholder="מתחילים להקליד…"
+                   role="combobox" aria-autocomplete="list" aria-expanded="false"
+                   aria-controls="ac-list">
+            <ul class="ac-list" id="ac-list" role="listbox" aria-label="הצעות שמות" hidden></ul>
+          </div>
           <p class="err" id="err-name">נשמח לדעת מי אתם 🙂</p>
           <div class="note" id="guest-note"></div>
         </div>
@@ -597,23 +613,86 @@ async function loadGuestNames(){
   try {
     const r = await jsonp({ action: "guests" });
     inviteList = r.guests || [];
-    const dl = $("#guest-names");
-    dl.innerHTML = "";
-    inviteList.forEach(g => {
-      const o = document.createElement("option");
-      o.value = g.name;
-      dl.appendChild(o);
-    });
+    // הרשימה נשמרת בזיכרון; התפריט עצמו נבנה תוך כדי הקלדה
   } catch (err) {
     inviteList = [];   // בלי רשימה פשוט אין השלמה — הטופס ממשיך לעבוד
   }
 }
+
+/* ---------- השלמה אוטומטית: תפריט אמיתי, לא datalist ----------
+   datalist לא נתמך כמו שצריך בספארי במובייל, ושם רוב המשפחה תפתח את הדף. */
+const acList = $("#ac-list");
+let acItems = [], acIndex = -1;
+
+function closeAc(){
+  acList.hidden = true;
+  acIndex = -1;
+  acItems = [];
+  nameInput.setAttribute("aria-expanded", "false");
+  nameInput.removeAttribute("aria-activedescendant");
+}
+
+function renderAc(typed){
+  const term = normName(typed);
+  if (!term || !inviteList.length) return closeAc();
+
+  const starts = inviteList.filter(g => normName(g.name).indexOf(term) === 0);
+  const rest   = inviteList.filter(g => normName(g.name).indexOf(term) > 0);
+  acItems = starts.concat(rest).slice(0, 8);
+
+  // אין מה להציע, או שכבר הוקלד בדיוק השם היחיד שמתאים
+  if (!acItems.length || (acItems.length === 1 && normName(acItems[0].name) === term)) return closeAc();
+
+  acList.innerHTML = acItems.map((g, i) =>
+    '<li role="option" id="ac-' + i + '" aria-selected="false">' + escapeHtml(g.name) + '</li>').join("");
+  acList.hidden = false;
+  acIndex = -1;
+  nameInput.setAttribute("aria-expanded", "true");
+}
+
+function highlightAc(i){
+  [...acList.children].forEach((li, n) => li.setAttribute("aria-selected", n === i ? "true" : "false"));
+  acIndex = i;
+  if (i > -1) {
+    nameInput.setAttribute("aria-activedescendant", "ac-" + i);
+    acList.children[i].scrollIntoView({ block: "nearest" });
+  }
+}
+
+function pickAc(i){
+  const g = acItems[i];
+  if (!g) return;
+  nameInput.value = g.name;
+  closeAc();
+  hideErr("name");
+  clearTimeout(nameTimer);
+  checkName(g.name);
+}
+
+// mousedown ולא click: הוא קודם ל-blur, אחרת התפריט נסגר לפני שהבחירה נקלטת
+acList.addEventListener("mousedown", (e) => {
+  const li = e.target.closest("li");
+  if (!li) return;
+  e.preventDefault();
+  pickAc([...acList.children].indexOf(li));
+});
+
+nameInput.addEventListener("keydown", (e) => {
+  if (acList.hidden) return;
+  if (e.key === "ArrowDown")      { e.preventDefault(); highlightAc((acIndex + 1) % acItems.length); }
+  else if (e.key === "ArrowUp")   { e.preventDefault(); highlightAc((acIndex - 1 + acItems.length) % acItems.length); }
+  else if (e.key === "Enter" && acIndex > -1) { e.preventDefault(); pickAc(acIndex); }
+  else if (e.key === "Escape")    { closeAc(); }
+});
+
+nameInput.addEventListener("blur", () => setTimeout(closeAc, 150));
 
 let nameTimer = null;
 nameInput.addEventListener("input", () => {
   hideErr("name");
   clearTimeout(nameTimer);
   const typed = nameInput.value.trim();
+  renderAc(typed);
   if (typed.length < 2) { clearNote(); return; }
   nameTimer = setTimeout(() => checkName(typed), 700);
 });
@@ -631,7 +710,7 @@ async function checkName(typed){
       if (r.rsvp.notes) $("#notes").value = r.rsvp.notes;
       sendBtn.textContent = "עדכון האישור";
       const what = r.rsvp.attending === "כן" ? "אישרת הגעה" : "עדכנת שלא תוכל/י להגיע";
-      note("info", '<span>↻</span><span>כבר ' + what +
+      note("ok", '<span>↻</span><span>כבר ' + what +
         '. מילאנו את מה שענית — אפשר לשנות ולשלוח שוב.</span>');
       return;
     }
