@@ -1,7 +1,9 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
+    <meta charset="utf-8">
+
     <!-- Icon -->
     <link rel="apple-touch-icon" sizes="180x180" href="res/icon-gen/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="res/icon-gen/favicon-32x32.png">
@@ -11,16 +13,25 @@
     <meta name="apple-mobile-web-app-title" content="Coding Antics">
     <meta name="application-name" content="Coding Antics">
     <meta name="msapplication-TileColor" content="#b91d47">
-    <meta name="theme-color" content="#ffffff">
+    <meta name="theme-color" content="#060b19">
 
-    <!-- ogImage -->
-    <meta property="og:image" content="res/og_img.jpg" />
-    <meta property="og:title" content="Coding Antics" />
-    <meta property="og:description" content="~Itay Bachar~">
+    <!-- Link preview. Absolute URLs: most platforms won't resolve a relative one. -->
+    <meta name="description"
+        content="Itay Bachar - software engineer in Tel Aviv. Backend platforms and LLM agents. Previously Expedia Group.">
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://www.itaybachar.com/" />
+    <meta property="og:title" content="Itay Bachar - Software Engineer" />
+    <meta property="og:description"
+        content="Software engineer in Tel Aviv. Backend platforms and LLM agents. Previously Expedia Group." />
+    <meta property="og:image" content="https://www.itaybachar.com/res/og_img.jpg" />
     <meta property="og:image:width" content="1449" />
     <meta property="og:image:height" content="864" />
+    <meta property="og:image:alt"
+        content="A neon PRESS TO START button over a wireframe terrain and a purple nebula" />
+    <meta name="twitter:card" content="summary_large_image" />
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Gochi+Hand" />
     <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Balsamiq+Sans" />
 
@@ -33,34 +44,32 @@
     <script src="scripts/settings.js"></script>
     <script src="scripts/menu.js"></script>
 
-
     <script defer src="scripts/background.js"></script>
-
 
     <script src="lofi-terrain/src/noise.js"></script>
     <script defer src="lofi-terrain/src/lofi.js"></script>
 
-    <title>Itay's Shenanigans</title>
+    <title>Itay Bachar - Software Engineer</title>
 </head>
 
-<body style="overflow: hidden; background-color: bisque;">
+<body>
     <!-- Background Image -->
     <div id="background" class="background moving"></div>
 
     <!-- Name Title -->
-    <div id="title-name" onclick="resetToStartScreen()" class="title-name">
+    <button id="title-name" onclick="resetToStartScreen()" class="title-name" aria-label="Back to the start screen">
         <p class="error">Itay</p>
         <p class="code">Bachar</p>
-    </div>
+    </button>
 
     <!-- Start Button -->
-    <div id="start-container" class="start-container" onclick="startButton()">
-        <p class="start-text">Press to</p>
-        <p class="start-text">Start</p>
-    </div>
+    <button id="start-container" class="start-container" onclick="startButton()">
+        <span class="start-text">Press to</span>
+        <span class="start-text">Start</span>
+    </button>
 
     <!-- Background -->
-    <canvas id="canvas"></canvas>
+    <canvas id="canvas" aria-hidden="true"></canvas>
 
     <!-- Settings -->
     <div class="settings">
@@ -72,72 +81,180 @@
         </label>
     </div>
 
-    <!-- Sections -->
-    <div id="info">
-        <div id="about" class="about hide" class="floating">
-            <div id="back" onclick="backHome()" class="grid-section">
-                <i class="fa-solid fa-left-long"></i>
-                Back
+    <!-- 1-UP, flashed when a panel opens -->
+    <div id="oneup" class="oneup" aria-hidden="true">1-UP</div>
+
+    <!-- Panels -->
+    <div id="info" class="panel-stage">
+
+        <!-- ABOUT -->
+        <section id="panel-about" class="tile panel hide" aria-labelledby="about-heading">
+            <button class="t-back" onclick="closePanel()">
+                <i class="fa-solid fa-left-long" aria-hidden="true"></i> Back
+            </button>
+            <header class="panel-head">
+                <p class="panel-kicker" aria-hidden="true">Player 1</p>
+                <h1 id="about-heading" class="t-heading">About me</h1>
+            </header>
+            <div class="t-body">
+                <p class="lede">
+                    Software engineer in Tel Aviv. I build backend platforms and LLM agents.
+                    Previously at Expedia Group.
+                </p>
+                <p>
+                    I like maths, problem solving and making things you can actually look at. The
+                    terrain you're flying over is a perspective projection I wrote by hand, which
+                    tells you most of what you need to know.
+                </p>
+                <ul class="stat-list">
+                    <li>
+                        <span class="stat-key">Backend</span>
+                        <span class="stat-val">Python, Java, TypeScript, Go</span>
+                    </li>
+                    <li>
+                        <span class="stat-key">LLM agents</span>
+                        <span class="stat-val">Tooling, evals, orchestration</span>
+                    </li>
+                    <li>
+                        <span class="stat-key">Edge</span>
+                        <span class="stat-val">Cloudflare Workers, Durable Objects</span>
+                    </li>
+                    <li>
+                        <span class="stat-key">For fun</span>
+                        <span class="stat-val">Graphics, simulations, C++</span>
+                    </li>
+                </ul>
             </div>
-            <main class="grid-section">
-                <article data-index="0" data-status="active">
-                    <div id="article-title" class="article-section">
-                        Hi, I'm Itay :D
-                    </div>
-                    <div id="article-body" class="article-section">
-                        I'm a software engineer that likes math and problem solving.
-                        My goal is to create elegant code that has a positive impact on people.
-                        I find visualizations of data and phenomenons fascinating and the intersection
-                        of programming and math to be a great outlet for that. I work great in teams, lead by example
-                        and
-                        can be counted to consistently deliver above expectations.
-                        <br>
-                        Enjoy your stay!
-                    </div>
-                </article>
-                <article data-index="1" data-status="inactive">
-                    <div id="article-title" class="article-section">
-                        Skills
-                    </div>
-                    <div id="article-body" class="article-section">
-                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Officiis amet magnam tempora tenetur
-                        nobis? Recusandae amet laborum assumenda enim, error vel autem, dolore natus dolores perferendis
-                        rem
-                        labore id libero?
-                    </div>
-                </article>
-                <article data-index="2" data-status="inactive">
-                    <div id="article-title" class="article-section">
-                        Experience
-                    </div>
-                    <div id="article-body" class="article-section">
-                        POOPtly deliver above expectations.
-                    </div>
-                </article>
-            </main>
-            <nav>
-                <div id="nav-buttons" class="nav-section">
-                    <div>About</div>
-                    <div>Skills</div>
-                    <div>Experience</div>
+        </section>
+
+        <!-- PROJECTS -->
+        <section id="panel-projects" class="tile panel hide" aria-labelledby="projects-heading">
+            <button class="t-back" onclick="closePanel()">
+                <i class="fa-solid fa-left-long" aria-hidden="true"></i> Back
+            </button>
+            <header class="panel-head">
+                <p class="panel-kicker" aria-hidden="true">Select a level</p>
+                <h1 id="projects-heading" class="t-heading">Projects</h1>
+            </header>
+            <div class="t-body">
+                <ul class="levels">
+                    <li>
+                        <span class="level-no" aria-hidden="true">05</span>
+                        <div class="level-main">
+                            <h2 class="level-name">Panui TLV</h2>
+                            <p class="level-desc">The nearest Tel Aviv parking lot, what a resident actually pays,
+                                and whether it has space right now.</p>
+                            <p class="level-links">
+                                <a href="https://panui-tlv.pages.dev" target="_blank" rel="noopener">Visit the
+                                    site</a>
+                                <a href="https://github.com/itaybachar/panuitlv" target="_blank" rel="noopener">Code</a>
+                            </p>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="level-no" aria-hidden="true">04</span>
+                        <div class="level-main">
+                            <h2 class="level-name">Shotgun</h2>
+                            <p class="level-desc">Group car trips: who picks up whom, the itinerary out and home,
+                                and what it costs each of you.</p>
+                            <p class="level-links">
+                                <a href="https://shotgunride.app" target="_blank" rel="noopener">Visit the site</a>
+                            </p>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="level-no" aria-hidden="true">03</span>
+                        <div class="level-main">
+                            <h2 class="level-name">Rubik's Cube Solver</h2>
+                            <p class="level-desc">A 3D cube that solves itself step by step, and a webcam scanner
+                                that reads a real one in. Java, JavaFX and OpenCV.</p>
+                            <p class="level-links">
+                                <a href="https://github.com/itaybachar/RubiksCubeSolver" target="_blank"
+                                    rel="noopener">Code</a>
+                            </p>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="level-no" aria-hidden="true">02</span>
+                        <div class="level-main">
+                            <h2 class="level-name">GeetControl</h2>
+                            <p class="level-desc">Your phone as a trackpad and keyboard for your computer. Scan a QR
+                                code, no app to install.</p>
+                            <p class="level-links">
+                                <a href="https://github.com/itaybachar/GeetControl" target="_blank"
+                                    rel="noopener">Code</a>
+                            </p>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="level-no" aria-hidden="true">01</span>
+                        <div class="level-main">
+                            <h2 class="level-name">DLA Simulation</h2>
+                            <p class="level-desc">Random walkers wandering until they stick, growing a fractal one
+                                particle at a time.</p>
+                            <p class="level-links">
+                                <a href="https://github.com/itaybachar/DLA-Simulation" target="_blank"
+                                    rel="noopener">Code</a>
+                            </p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- HIGHLIGHT -->
+        <section id="panel-scores" class="tile panel hide" aria-labelledby="scores-heading">
+            <button class="t-back" onclick="closePanel()">
+                <i class="fa-solid fa-left-long" aria-hidden="true"></i> Back
+            </button>
+            <header class="panel-head">
+                <p class="panel-kicker" aria-hidden="true">High score</p>
+                <h1 id="scores-heading" class="t-heading">Expedia Group Hackathon, 2025</h1>
+            </header>
+            <div class="t-body">
+                <p class="score-row">
+                    <span class="score-rank">3rd</span>
+                    <span class="score-of">of 230+ projects, company-wide</span>
+                </p>
+                <p class="lede">
+                    I led the team. We built an agent that turns a prompt into a complete ad
+                    campaign, and the idea went on to seed a production feature.
+                </p>
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section id="panel-contact" class="tile panel hide" aria-labelledby="contact-heading">
+            <button class="t-back" onclick="closePanel()">
+                <i class="fa-solid fa-left-long" aria-hidden="true"></i> Back
+            </button>
+            <header class="panel-head">
+                <p class="panel-kicker" aria-hidden="true">Insert coin</p>
+                <h1 id="contact-heading" class="t-heading">Get in touch</h1>
+            </header>
+            <div class="t-body">
+                <div class="coin-slots">
+                    <a href="https://www.linkedin.com/in/itay-bachar" target="_blank" rel="noopener">
+                        <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i> LinkedIn
+                    </a>
+                    <a href="https://github.com/itaybachar" target="_blank" rel="noopener">
+                        <i class="fa-brands fa-github" aria-hidden="true"></i> GitHub
+                    </a>
                 </div>
-            </nav>
-            <div id="links" class="grid-section">
-                <a href="https://github.com/itaybachar" class="fa-brands fa-github"></a>
-                <a href="https://www.linkedin.com/in/itay-bachar/" class="fa-brands fa-linkedin-in"></a>
-                <a href="mailto:itay.bachar01@gmail.com" class="fa-regular fa-envelope"></a>
+                <p>LinkedIn is the fastest way to reach me.</p>
             </div>
-        </div>
+        </section>
     </div>
 
     <!-- Menu -->
-    <div id="navbar" class="menu-container hide">
+    <nav id="navbar" class="menu-container hide" aria-label="Main">
         <ul>
-            <li onclick="openAboutMe()" class="nav1">About Me</li>
-            <li class="nav2">Projects</li>
-            <li class="nav1">Get In Touch</li>
+            <li><button onclick="openPanel('about')" class="nav1" aria-label="About me">About me</button></li>
+            <li><button onclick="openPanel('projects')" class="nav2" aria-label="Projects">Projects</button></li>
+            <li><button onclick="openPanel('scores')" class="nav1" aria-label="Hackathon">Hackathon</button></li>
+            <li><button onclick="openPanel('contact')" class="nav2" aria-label="Get in touch">Get in touch</button></li>
         </ul>
-    </div>
+    </nav>
 
 </body>
 

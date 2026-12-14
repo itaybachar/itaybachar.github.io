@@ -1,6 +1,11 @@
 .start-container {
     z-index: 10;
     position: absolute;
+
+    background: none;
+    color: inherit;
+    cursor: pointer;
+
     border-style: double;
     border-radius: 2vw;
     border-width: 1vw;
@@ -52,7 +57,13 @@
     text-shadow: 0 0 80px red, 0 0 30px FireBrick, 0 0 6px DarkRed;
 }
 
-.start-container p {
+.start-container .start-text {
+    display: block;
     margin: 0;
-    padding: inherit
+    padding: inherit;
+}
+
+.start-container:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 8px;
 }

@@ -1,6 +1,11 @@
 .title-name {
     z-index: 100;
     position: absolute;
+
+    background: none;
+    border: none;
+    color: inherit;
+    cursor: pointer;
     top: 0;
     left: 50%;
     transform: translateX(-50%) translateY(-10%);
@@ -46,4 +51,10 @@
 .title-name p {
     margin: 0;
     padding: inherit;
+}
+
+.title-name:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 6px;
+    border-radius: 10px;
 }
