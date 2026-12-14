@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>נגה ואיתי · אישור הגעה</title>
+<meta name="description" content="מתרגשים להזמין אתכם למסיבת האירוסין · 9 בינואר 2027 · מקום בלב, רעננה">
+<meta name="theme-color" content="#FBF7F2">
+
+<!-- ===== Open Graph: this is what shows in the WhatsApp preview ===== -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="נגה ואיתי · מסיבת אירוסין">
+<meta property="og:description" content="שבת, 9 בינואר 2027 · 18:30 · מקום בלב, רעננה. נשמח שתאשרו הגעה 🤍">
+<meta property="og:locale" content="he_IL">
+<meta property="og:url" content="https://www.itaybachar.com/engagement-party/">
+
+<link rel="icon" type="image/png" sizes="32x32" href="/res/icon-gen/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/res/icon-gen/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/res/icon-gen/apple-touch-icon.png">
+<link rel="shortcut icon" href="/res/icon-gen/favicon.ico">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300;400;500;700&family=Assistant:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ========================================================================
+   פלטה וטיפוגרפיה
+   ======================================================================== */
+:root{
+  --cream:#FBF7F2;
+  --cream-deep:#F3EBE1;
+  --ink:#2C2622;
+  --ink-soft:#6B6158;
+  --clay:#B0765C;
+  --clay-deep:#95604A;
+  --sage:#7E8C72;
+  --line:#E2D7C9;
+  --white:#FFFEFC;
+  --shadow:0 1px 2px rgba(44,38,34,.04),0 8px 24px -8px rgba(44,38,34,.10);
+  --shadow-lift:0 2px 4px rgba(44,38,34,.06),0 18px 40px -12px rgba(44,38,34,.18);
+  --radius:18px;
+  --serif:"Frank Ruhl Libre",Georgia,serif;
+  --sans:"Assistant",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--cream);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:17px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+
+/* רקע עדין */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:
+    radial-gradient(60% 40% at 50% 0%,rgba(176,118,92,.07),transparent 70%),
+    radial-gradient(50% 35% at 10% 95%,rgba(126,140,114,.08),transparent 70%);
+  pointer-events:none;
+  z-index:0;
+}
+
+.wrap{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:0 20px 64px}
+
+/* ========================================================================
+   כותרת / הזמנה
+   ======================================================================== */
+.hero{padding:42px 0 6px;text-align:center}
+
+.arch{
+  position:relative;
+  margin:0 auto 24px;
+  width:104px;height:128px;
+  border:1px solid var(--line);
+  border-radius:52px 52px 10px 10px;
+  display:grid;place-items:center;
+  background:linear-gradient(180deg,var(--white),transparent);
+}
+.arch svg{width:34px;height:34px;color:var(--clay);opacity:.85}
+
+.eyebrow{
+  font-size:13px;letter-spacing:.22em;text-transform:none;
+  color:var(--clay);font-weight:600;margin:0 0 18px;
+}
+
+.names{
+  font-family:var(--serif);
+  font-weight:400;
+  font-size:clamp(42px,13vw,66px);
+  line-height:1.08;
+  margin:0 0 6px;
+  letter-spacing:-.01em;
+}
+.names .amp{color:var(--clay);font-weight:300;display:block;font-size:.52em;margin:6px 0}
+
+.occasion{
+  font-family:var(--serif);
+  font-size:20px;font-weight:300;color:var(--ink-soft);
+  margin:14px 0 0;
+}
+
+.divider{display:flex;align-items:center;gap:14px;margin:28px 0}
+.divider::before,.divider::after{content:"";height:1px;background:var(--line);flex:1}
+.divider i{width:5px;height:5px;background:var(--clay);transform:rotate(45deg);opacity:.6}
+
+/* ========================================================================
+   פרטי האירוע
+   ======================================================================== */
+.details{display:grid;gap:2px;background:var(--line);border:1px solid var(--line);
+  border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.detail{display:flex;align-items:center;gap:14px;padding:16px 18px;background:var(--white)}
+.detail svg{width:19px;height:19px;flex:none;color:var(--clay)}
+.detail dt{font-size:13px;color:var(--ink-soft);margin:0 0 1px}
+.detail dd{margin:0;font-weight:600;font-size:16.5px}
+.detail dd small{font-weight:400;color:var(--ink-soft)}
+
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.btn-ghost{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  padding:13px;border:1px solid var(--line);border-radius:12px;
+  background:var(--white);color:var(--ink);text-decoration:none;
+  font-size:14.5px;font-weight:600;transition:.18s ease;
+}
+.btn-ghost:hover{border-color:var(--clay);color:var(--clay-deep);transform:translateY(-1px)}
+.btn-ghost svg{width:17px;height:17px}
+
+/* ========================================================================
+   טופס
+   ======================================================================== */
+.card{
+  margin-top:14px;background:var(--white);border:1px solid var(--line);
+  border-radius:var(--radius);padding:26px 22px;box-shadow:var(--shadow);
+}
+.card h2{font-family:var(--serif);font-weight:400;font-size:27px;margin:0 0 4px;text-align:center}
+.card .sub{text-align:center;color:var(--ink-soft);font-size:14.5px;margin:0 0 24px}
+
+.field{margin-bottom:18px}
+.field > label,legend{display:block;font-size:14px;font-weight:600;margin-bottom:8px;padding:0}
+.req{color:var(--clay)}
+.hint{font-weight:400;color:var(--ink-soft);font-size:13px}
+
+input[type=text],input[type=tel],textarea{
+  width:100%;padding:13px 15px;font:inherit;font-size:16px;
+  color:var(--ink);background:var(--cream);
+  border:1px solid var(--line);border-radius:12px;
+  transition:.18s ease;
+}
+input::placeholder,textarea::placeholder{color:#B3A696}
+input:focus,textarea:focus{
+  outline:none;border-color:var(--clay);background:var(--white);
+  box-shadow:0 0 0 3px rgba(176,118,92,.13);
+}
+textarea{resize:vertical;min-height:84px}
+fieldset{border:0;padding:0;margin:0}
+
+/* כן / לא */
+.choice{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.choice label{
+  position:relative;display:flex;align-items:center;justify-content:center;gap:8px;
+  padding:15px 10px;border:1.5px solid var(--line);border-radius:13px;
+  cursor:pointer;font-weight:600;font-size:15.5px;background:var(--cream);
+  transition:.18s ease;text-align:center;
+}
+.choice input{position:absolute;opacity:0;width:0;height:0}
+.choice label:hover{border-color:#CDBCA8}
+.choice input:focus-visible + span{outline:2px solid var(--clay);outline-offset:4px;border-radius:4px}
+.choice label:has(input:checked){
+  border-color:var(--clay);background:rgba(176,118,92,.08);color:var(--clay-deep);
+}
+.choice label:has(input[value="לא"]:checked){
+  border-color:var(--ink-soft);background:rgba(107,97,88,.07);color:var(--ink-soft);
+}
+
+/* מונה אורחים */
+.stepper{display:flex;align-items:center;gap:6px;width:max-content;
+  border:1px solid var(--line);border-radius:13px;background:var(--cream);padding:5px}
+.stepper button{
+  width:42px;height:42px;border:0;border-radius:9px;background:var(--white);
+  color:var(--clay-deep);font-size:21px;line-height:1;cursor:pointer;
+  box-shadow:0 1px 2px rgba(44,38,34,.07);transition:.15s ease;
+}
+.stepper button:hover{background:var(--clay);color:#fff}
+.stepper button:disabled{opacity:.35;cursor:not-allowed;background:var(--white);color:var(--ink-soft)}
+.stepper output{min-width:46px;text-align:center;font-size:19px;font-weight:700;font-variant-numeric:tabular-nums}
+
+/* צ'יפים של תזונה */
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chips label{
+  position:relative;padding:10px 17px;border:1.5px solid var(--line);
+  border-radius:999px;cursor:pointer;font-size:14.5px;font-weight:600;
+  background:var(--cream);transition:.18s ease;user-select:none;
+}
+.chips input{position:absolute;opacity:0;width:0;height:0}
+.chips label:hover{border-color:#CDBCA8}
+.chips label:has(input:checked){
+  border-color:var(--sage);background:rgba(126,140,114,.13);color:#5D6A52;
+}
+.chips label:has(input:focus-visible){outline:2px solid var(--sage);outline-offset:3px}
+
+.collapse{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .3s ease,opacity .25s ease,margin .3s ease;margin-bottom:0}
+.collapse > div{overflow:hidden}
+.collapse.open{grid-template-rows:1fr;opacity:1}
+.collapse > div > .field:last-child{margin-bottom:0}
+#yes-only.open{margin-bottom:18px}
+
+.hp{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;border:0;
+  overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.submit{
+  width:100%;margin-top:6px;padding:17px;border:0;border-radius:13px;
+  background:var(--clay);color:#fff;font:inherit;font-size:17px;font-weight:700;
+  cursor:pointer;box-shadow:var(--shadow);transition:.18s ease;
+}
+.submit:hover:not(:disabled){background:var(--clay-deep);box-shadow:var(--shadow-lift);transform:translateY(-1px)}
+.submit:disabled{opacity:.6;cursor:wait;transform:none}
+
+.err{color:#A64B35;font-size:13.5px;margin-top:7px;display:none}
+.err.show{display:block}
+.formerr{text-align:center;margin-top:14px}
+
+/* ========================================================================
+   מסך תודה
+   ======================================================================== */
+.done{display:none;text-align:center;padding:14px 0 6px}
+.done.show{display:block;animation:rise .5s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.done .mark{
+  width:66px;height:66px;margin:0 auto 20px;border-radius:50%;
+  background:rgba(126,140,114,.14);display:grid;place-items:center;color:var(--sage);
+}
+.done .mark svg{width:30px;height:30px}
+.done h2{font-family:var(--serif);font-weight:400;font-size:29px;margin:0 0 8px}
+.done p{color:var(--ink-soft);margin:0 0 22px}
+.done .again{background:none;border:0;color:var(--clay-deep);font:inherit;
+  font-size:14.5px;text-decoration:underline;cursor:pointer;padding:6px}
+
+footer{text-align:center;margin-top:30px;color:var(--ink-soft);font-size:13.5px}
+footer a{color:var(--clay-deep)}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:380px){.actions{grid-template-columns:1fr}}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+
+  <!-- ============================ הזמנה ============================ -->
+  <header class="hero">
+    <div class="arch" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 21s-7.5-4.6-9.3-9.1C1.3 8.3 3.3 5 6.8 5c2.1 0 3.6 1.1 4.4 2.3.1.2.5.2.6 0C12.6 6.1 14.1 5 16.2 5c3.5 0 5.5 3.3 4.1 6.9C18.5 16.4 12 21 12 21z"/>
+      </svg>
+    </div>
+    <p class="eyebrow" id="cfg-eyebrow">מתרגשים להזמין אתכם</p>
+    <h1 class="names"><span id="cfg-name-a">שם</span><span class="amp">&amp;</span><span id="cfg-name-b">שם</span></h1>
+    <p class="occasion" id="cfg-occasion">חוגגים אירוסין</p>
+  </header>
+
+  <div class="divider" aria-hidden="true"><i></i></div>
+
+  <!-- ============================ פרטים ============================ -->
+  <dl class="details">
+    <div class="detail">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
+      <div><dt>מתי</dt><dd id="cfg-date">שבת, 9 בינואר 2027</dd></div>
+    </div>
+    <div class="detail">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>
+      <div><dt>בשעה</dt><dd id="cfg-time">18:30</dd></div>
+    </div>
+    <div class="detail">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5.5-8 12-8 12s-8-6.5-8-12a8 8 0 1116 0z"/><circle cx="12" cy="10" r="2.6"/></svg>
+      <div><dt>איפה</dt><dd id="cfg-venue">מקום בלב, רעננה</dd></div>
+    </div>
+  </dl>
+
+  <div class="actions">
+    <a class="btn-ghost" id="btn-waze" href="#" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M3 11l18-8-8 18-2-8-8-2z"/></svg>
+      ניווט
+    </a>
+    <a class="btn-ghost" id="btn-cal" href="#" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M8 3v4M16 3v4M3 10h18M12 14v4M10 16h4"/></svg>
+      ליומן
+    </a>
+  </div>
+
+  <!-- ============================ טופס ============================ -->
+  <section class="card">
+    <div id="form-view">
+      <h2>אישור הגעה</h2>
+      <p class="sub" id="cfg-deadline">נשמח לדעת עד 1 בינואר 2027</p>
+
+      <form id="rsvp" novalidate>
+        <!-- מלכודת ספאם: נסתרת מבני אדם -->
+        <div class="hp" aria-hidden="true">
+          <label>אל תמלאו שדה זה<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+        </div>
+
+        <div class="field">
+          <label for="name">שם מלא <span class="req">*</span></label>
+          <input type="text" id="name" name="name" autocomplete="name" placeholder="ישראל ישראלי" required>
+          <p class="err" id="err-name">נשמח לדעת מי אתם 🙂</p>
+        </div>
+
+        <div class="field">
+          <label for="phone">טלפון <span class="req">*</span></label>
+          <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="050-0000000" required>
+          <p class="err" id="err-phone">נא להזין מספר טלפון תקין</p>
+        </div>
+
+        <div class="field">
+          <fieldset>
+            <legend>מגיעים? <span class="req">*</span></legend>
+            <div class="choice">
+              <label><input type="radio" name="attending" value="כן" required><span>כן, נגיע! 🤍</span></label>
+              <label><input type="radio" name="attending" value="לא"><span>לא נוכל</span></label>
+            </div>
+          </fieldset>
+          <p class="err" id="err-attending">נא לבחור אחת מהאפשרויות</p>
+        </div>
+
+        <!-- נפתח רק למי שמגיע -->
+        <div class="collapse" id="yes-only">
+          <div>
+            <div class="field">
+              <label for="guests-out">כמה אנחנו מגיעים? <span class="hint">(כולל אותך)</span></label>
+              <div class="stepper">
+                <button type="button" id="plus" aria-label="הוספת אורח">+</button>
+                <output id="guests-out" for="guests">1</output>
+                <button type="button" id="minus" aria-label="הפחתת אורח" disabled>−</button>
+                <input type="hidden" name="guests" id="guests" value="1">
+              </div>
+            </div>
+
+            <div class="field">
+              <fieldset>
+                <legend>הגבלות תזונה <span class="hint">(אפשר לבחור כמה)</span></legend>
+                <div class="chips">
+                  <label><input type="checkbox" name="diet" value="צמחוני"><span>צמחוני</span></label>
+                  <label><input type="checkbox" name="diet" value="טבעוני"><span>טבעוני</span></label>
+                  <label><input type="checkbox" name="diet" value="ללא גלוטן"><span>ללא גלוטן</span></label>
+                  <label><input type="checkbox" name="diet" value="אחר" id="diet-other"><span>אחר / אלרגיה</span></label>
+                </div>
+              </fieldset>
+            </div>
+
+            <div class="collapse" id="other-only">
+              <div>
+                <div class="field">
+                  <label for="diet_other">מה ההגבלה?</label>
+                  <input type="text" id="diet_other" name="diet_other" placeholder="לדוגמה: אלרגיה לאגוזים, ללא לקטוז">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="notes">הערות <span class="hint">(לא חובה)</span></label>
+          <textarea id="notes" name="notes" placeholder="משהו שכדאי שנדע?"></textarea>
+        </div>
+
+        <button type="submit" class="submit" id="send">שליחת אישור</button>
+        <p class="err formerr" id="err-form">משהו השתבש בשליחה. אפשר לנסות שוב, או פשוט לשלוח לנו הודעה.</p>
+      </form>
+    </div>
+
+    <!-- מסך תודה -->
+    <div class="done" id="done-view">
+      <div class="mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+      </div>
+      <h2 id="done-title">תודה!</h2>
+      <p id="done-text">קיבלנו את האישור שלכם.</p>
+      <button type="button" class="again" id="again">רוצים לשנות את התשובה?</button>
+    </div>
+  </section>
+
+  <footer>
+    <p id="cfg-footer">מחכים לראותכם 🤍</p>
+  </footer>
+</div>
+
+<script>
+/* ==========================================================================
+   1) הגדרות — זה כל מה שצריך לערוך
+   ========================================================================== */
+const CONFIG = {
+  // ← הדביקו כאן את כתובת ה-Web App מ-Apps Script (מסתיימת ב-/exec)
+  scriptUrl: "PASTE_YOUR_APPS_SCRIPT_URL_HERE",
+
+  nameA:    "נגה",
+  nameB:    "איתי",
+  eyebrow:  "מתרגשים להזמין אתכם",
+  occasion: "חוגגים אירוסין",
+  footer:   "מחכים לראותכם 🤍",
+
+  venue:    "מקום בלב, רעננה",
+  // כתובת מלאה לניווט (ככל שתהיה מדויקת יותר, כך הניווט טוב יותר)
+  venueSearch: "מקום בלב רעננה",
+
+  dateText: "שבת, 9 בינואר 2027",
+  timeText: "18:30",
+  deadline: "נשמח לדעת עד 1 בינואר 2027",
+
+  // ליומן — זמן מקומי בישראל, בפורמט YYYYMMDDTHHMMSS
+  calStart: "20270109T183000",
+  calEnd:   "20270109T230000",
+  calTitle: "מסיבת אירוסין",
+  maxGuests: 10
+};
+
+/* ==========================================================================
+   2) הרכבת הדף מההגדרות
+   ========================================================================== */
+const $ = (s) => document.querySelector(s);
+const setText = (sel, val) => { const el = $(sel); if (el) el.textContent = val; };
+
+setText("#cfg-name-a", CONFIG.nameA);
+setText("#cfg-name-b", CONFIG.nameB);
+setText("#cfg-eyebrow", CONFIG.eyebrow);
+setText("#cfg-occasion", CONFIG.occasion);
+setText("#cfg-date", CONFIG.dateText);
+setText("#cfg-time", CONFIG.timeText);
+setText("#cfg-venue", CONFIG.venue);
+setText("#cfg-deadline", CONFIG.deadline);
+setText("#cfg-footer", CONFIG.footer);
+document.title = CONFIG.nameA + " ו" + CONFIG.nameB + " · אישור הגעה";
+
+$("#btn-waze").href = "https://waze.com/ul?q=" + encodeURIComponent(CONFIG.venueSearch) + "&navigate=yes";
+$("#btn-cal").href =
+  "https://calendar.google.com/calendar/render?action=TEMPLATE" +
+  "&text=" + encodeURIComponent(CONFIG.calTitle) +
+  "&dates=" + CONFIG.calStart + "/" + CONFIG.calEnd +
+  "&ctz=Asia/Jerusalem" +
+  "&location=" + encodeURIComponent(CONFIG.venueSearch) +
+  "&details=" + encodeURIComponent(CONFIG.nameA + " ו" + CONFIG.nameB + " · " + CONFIG.occasion);
+
+/* ==========================================================================
+   3) התנהגות הטופס
+   ========================================================================== */
+const form = $("#rsvp");
+const yesOnly = $("#yes-only");
+const otherOnly = $("#other-only");
+const guestsInput = $("#guests");
+const guestsOut = $("#guests-out");
+const plus = $("#plus"), minus = $("#minus");
+
+// הצגת שדות רק למי שמגיע
+form.addEventListener("change", (e) => {
+  if (e.target.name === "attending") {
+    yesOnly.classList.toggle("open", e.target.value === "כן");
+    hideErr("attending");
+  }
+  if (e.target.id === "diet-other") {
+    otherOnly.classList.toggle("open", e.target.checked);
+    if (e.target.checked) setTimeout(() => $("#diet_other").focus(), 220);
+  }
+});
+
+// מונה אורחים
+function renderGuests(){
+  const n = +guestsInput.value;
+  guestsOut.textContent = n;
+  minus.disabled = n <= 1;
+  plus.disabled = n >= CONFIG.maxGuests;
+}
+plus.addEventListener("click", () => { guestsInput.value = Math.min(CONFIG.maxGuests, +guestsInput.value + 1); renderGuests(); });
+minus.addEventListener("click", () => { guestsInput.value = Math.max(1, +guestsInput.value - 1); renderGuests(); });
+renderGuests();
+
+// ולידציה
+const showErr = (k) => $("#err-" + k).classList.add("show");
+const hideErr = (k) => $("#err-" + k).classList.remove("show");
+const isPhone = (v) => /^0(5\d|[2-47-9])[-\s]?\d{3}[-\s]?\d{4}$/.test(v.replace(/\s|-/g, "").replace(/^\+972/, "0"));
+
+["name","phone"].forEach(k => $("#" + k).addEventListener("input", () => hideErr(k)));
+
+function validate(){
+  let ok = true;
+  const name = $("#name").value.trim();
+  const phone = $("#phone").value.trim();
+  const attending = form.querySelector("input[name=attending]:checked");
+
+  if (name.length < 2) { showErr("name"); ok = false; }
+  if (!isPhone(phone)) { showErr("phone"); ok = false; }
+  if (!attending) { showErr("attending"); ok = false; }
+
+  if (!ok) form.querySelector(".err.show")?.scrollIntoView({ behavior: "smooth", block: "center" });
+  return ok;
+}
+
+/* ==========================================================================
+   4) שליחה אל Google Sheets
+   ========================================================================== */
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  hideErr("form");
+  if (!validate()) return;
+
+  const btn = $("#send");
+  btn.disabled = true;
+  btn.textContent = "שולח…";
+
+  const attending = form.querySelector("input[name=attending]:checked").value;
+  const diets = [...form.querySelectorAll("input[name=diet]:checked")].map(c => c.value);
+  const otherText = $("#diet_other").value.trim();
+  const dietStr = diets
+    .map(d => (d === "אחר" && otherText) ? "אחר: " + otherText : d)
+    .join(", ");
+
+  // form-urlencoded בכוונה: כך הדפדפן לא שולח preflight ו-Apps Script עונה כמו שצריך
+  const body = new URLSearchParams({
+    name:      $("#name").value.trim(),
+    phone:     $("#phone").value.trim(),
+    attending: attending,
+    guests:    attending === "כן" ? guestsInput.value : "0",
+    diet:      attending === "כן" ? dietStr : "",
+    notes:     $("#notes").value.trim(),
+    website:   form.website.value,          // מלכודת ספאם
+    source:    "אתר"
+  });
+
+  try {
+    await fetch(CONFIG.scriptUrl, { method: "POST", body });
+    succeed(attending);
+  } catch (err) {
+    // גיבוי: שליחה "עיוורת" — השורה נרשמת גם אם אי אפשר לקרוא את התשובה
+    try {
+      await fetch(CONFIG.scriptUrl, { method: "POST", mode: "no-cors", body });
+      succeed(attending);
+    } catch (err2) {
+      btn.disabled = false;
+      btn.textContent = "שליחת אישור";
+      showErr("form");
+    }
+  }
+});
+
+function succeed(attending){
+  try { localStorage.setItem("rsvp-sent", attending); } catch (e) {}
+  $("#form-view").style.display = "none";
+  $("#done-view").classList.add("show");
+  if (attending === "כן") {
+    $("#done-title").textContent = "מחכים לכם! 🤍";
+    $("#done-text").textContent = "רשמנו אתכם. נתראה ב־" + CONFIG.dateText.replace(/^.*?,\s*/, "") + ".";
+  } else {
+    $("#done-title").textContent = "תודה שעדכנתם";
+    $("#done-text").textContent = "חבל שלא תוכלו להגיע — נחגוג יחד בהזדמנות אחרת ❤";
+  }
+  $("#done-view").scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+// מי שכבר אישר — רואה את מסך התודה, ויכול לשנות
+try {
+  const prev = localStorage.getItem("rsvp-sent");
+  if (prev) succeed(prev);
+} catch (e) {}
+
+$("#again").addEventListener("click", () => {
+  try { localStorage.removeItem("rsvp-sent"); } catch (e) {}
+  $("#done-view").classList.remove("show");
+  $("#form-view").style.display = "";
+  $("#send").disabled = false;
+  $("#send").textContent = "שליחת אישור";
+  $("#name").focus();
+});
+</script>
+</body>
+</html>
