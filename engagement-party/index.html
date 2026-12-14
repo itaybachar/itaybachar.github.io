@@ -212,6 +212,20 @@ fieldset{border:0;padding:0;margin:0}
 .collapse > div > .field:last-child{margin-bottom:0}
 #yes-only.open{margin-bottom:18px}
 
+/* הודעת זיהוי מול רשימת המוזמנים */
+.note{display:none;align-items:flex-start;gap:9px;margin-top:9px;padding:11px 13px;
+  border-radius:11px;font-size:14px;line-height:1.5}
+.note.show{display:flex;animation:fade .25s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
+.note b{font-weight:700}
+.note.ok{background:rgba(126,140,114,.13);color:#4F5B45}
+.note.info{background:rgba(176,118,92,.10);color:var(--clay-deep)}
+.note.warn{background:rgba(166,75,53,.09);color:#8C3F2C}
+.note a{color:inherit;font-weight:700}
+.note .spin{width:14px;height:14px;border:2px solid currentColor;border-top-color:transparent;
+  border-radius:50%;animation:spin .7s linear infinite;flex:none;margin-top:3px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
 .hp{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;border:0;
   overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
@@ -317,6 +331,7 @@ footer a{color:var(--clay-deep)}
           <label for="phone">טלפון <span class="req">*</span></label>
           <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="050-0000000" required>
           <p class="err" id="err-phone">נא להזין מספר טלפון תקין</p>
+          <div class="note" id="guest-note"></div>
         </div>
 
         <div class="field">
@@ -418,7 +433,14 @@ const CONFIG = {
   calStart: "20270109T183000",
   calEnd:   "20270109T230000",
   calTitle: "מסיבת אירוסין",
-  maxGuests: 10
+  maxGuests: 10,
+
+  // רשימת מוזמנים: מזהה את מי שמקליד טלפון מול לשונית "מוזמנים" בגיליון.
+  // האכיפה עצמה (מי רשאי לאשר) נקבעת ב-STRICT_GUEST_LIST שבקובץ apps-script.gs.
+  useGuestList: true,
+
+  // למי לפנות אם המספר לא נמצא ברשימה (ללא 0 בהתחלה, עם קידומת 972)
+  contactPhone: "972500000000"
 };
 
 /* ==========================================================================
@@ -480,6 +502,122 @@ plus.addEventListener("click", () => { guestsInput.value = Math.min(CONFIG.maxGu
 minus.addEventListener("click", () => { guestsInput.value = Math.max(1, +guestsInput.value - 1); renderGuests(); });
 renderGuests();
 
+/* ---------- זיהוי מול רשימת המוזמנים ---------- */
+const guestNote = $("#guest-note");
+let lookup = { done: false, found: false, strict: false, name: "", seats: 0, rsvp: null, phone: "" };
+
+function note(kind, html){
+  guestNote.className = "note show " + kind;
+  guestNote.innerHTML = html;
+}
+function clearNote(){ guestNote.className = "note"; guestNote.innerHTML = ""; }
+
+/** JSONP — Apps Script לא מחזיר כותרות CORS ל-GET, אז טוענים דרך <script> */
+function jsonp(params, timeoutMs = 9000){
+  return new Promise((resolve, reject) => {
+    const cb = "cb_" + Math.random().toString(36).slice(2, 10);
+    const el = document.createElement("script");
+    const timer = setTimeout(() => { cleanup(); reject(new Error("timeout")); }, timeoutMs);
+    function cleanup(){ clearTimeout(timer); delete window[cb]; el.remove(); }
+    window[cb] = (data) => { cleanup(); resolve(data); };
+    el.onerror = () => { cleanup(); reject(new Error("network")); };
+    el.src = CONFIG.scriptUrl + "?" + new URLSearchParams({ ...params, callback: cb });
+    document.body.appendChild(el);
+  });
+}
+
+let lookupTimer = null;
+function scheduleLookup(){
+  if (!CONFIG.useGuestList) return;
+  clearTimeout(lookupTimer);
+  const phone = $("#phone").value.trim();
+  if (!isPhone(phone)) { clearNote(); lookup.done = false; return; }
+  lookupTimer = setTimeout(() => runLookup(phone), 600);
+}
+
+async function runLookup(phone){
+  if (lookup.phone === phone && lookup.done) return;
+  note("info", '<span class="spin"></span><span>רגע, מחפשים אותך ברשימה…</span>');
+  try {
+    const r = await jsonp({ action: "lookup", phone });
+    lookup = { done: true, found: !!r.found, strict: !!r.strict, name: r.name || "",
+               seats: r.seats || 0, rsvp: r.rsvp || null, phone };
+    applyLookup();
+  } catch (err) {
+    // כשל רשת לא יחסום אף אחד מלאשר
+    lookup = { done: false, found: false, strict: false, name: "", seats: 0, rsvp: null, phone: "" };
+    clearNote();
+  }
+}
+
+function applyLookup(){
+  const send = $("#send");
+  send.disabled = false;
+
+  if (!lookup.found) {
+    if (lookup.strict) {
+      note("warn",
+        '<span>😕</span><span>לא מצאנו את המספר הזה ברשימת המוזמנים. ' +
+        'אולי אישרתם ממספר אחר? ' +
+        '<a href="https://wa.me/' + CONFIG.contactPhone + '" target="_blank" rel="noopener">כתבו לנו</a> ' +
+        'ונסדר את זה.</span>');
+      send.disabled = true;
+    } else {
+      clearNote();
+    }
+    return;
+  }
+
+  // מוגבל למספר המקומות שהוזמנו
+  if (lookup.seats > 0) {
+    CONFIG.maxGuests = lookup.seats;
+    if (+guestsInput.value > lookup.seats) guestsInput.value = lookup.seats;
+    renderGuests();
+  }
+
+  if (lookup.rsvp) {
+    prefill(lookup.rsvp);
+    const when = lookup.rsvp.attending === "כן" ? "אישרתם הגעה" : "עדכנתם שלא תוכלו להגיע";
+    note("info",
+      '<span>↻</span><span><b>' + escapeHtml(lookup.name || lookup.rsvp.name) + '</b> — כבר ' + when +
+      '. מילאנו את מה שעניתם, אפשר לשנות ולשלוח שוב.</span>');
+    $("#send").textContent = "עדכון האישור";
+  } else {
+    if (!$("#name").value.trim() && lookup.name) $("#name").value = lookup.name;
+    note("ok", '<span>👋</span><span>היי <b>' + escapeHtml(lookup.name) + '</b>, מצאנו אתכם ברשימה' +
+      (lookup.seats ? ' — שמרנו לכם ' + lookup.seats + ' מקומות' : '') + '.</span>');
+  }
+}
+
+function prefill(r){
+  if (r.name) $("#name").value = r.name;
+  const radio = form.querySelector('input[name=attending][value="' + r.attending + '"]');
+  if (radio) { radio.checked = true; yesOnly.classList.toggle("open", r.attending === "כן"); }
+  if (r.guests > 0) { guestsInput.value = Math.min(r.guests, CONFIG.maxGuests); renderGuests(); }
+  if (r.notes) $("#notes").value = r.notes;
+
+  // "ללא גלוטן, אחר: אלרגיה לאגוזים" → צ'יפים + שדה הטקסט
+  (r.diet || "").split(",").map(x => x.trim()).filter(Boolean).forEach(part => {
+    if (part.indexOf("אחר") === 0) {
+      $("#diet-other").checked = true;
+      otherOnly.classList.add("open");
+      const colon = part.indexOf(":");
+      if (colon > -1) $("#diet_other").value = part.slice(colon + 1).trim();
+    } else {
+      const box = form.querySelector('input[name=diet][value="' + part + '"]');
+      if (box) box.checked = true;
+    }
+  });
+}
+
+function escapeHtml(str){
+  return String(str).replace(/[&<>"']/g, c =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+$("#phone").addEventListener("input", scheduleLookup);
+$("#phone").addEventListener("blur", scheduleLookup);
+
 // ולידציה
 const showErr = (k) => $("#err-" + k).classList.add("show");
 const hideErr = (k) => $("#err-" + k).classList.remove("show");
@@ -496,6 +634,7 @@ function validate(){
   if (name.length < 2) { showErr("name"); ok = false; }
   if (!isPhone(phone)) { showErr("phone"); ok = false; }
   if (!attending) { showErr("attending"); ok = false; }
+  if (lookup.done && lookup.strict && !lookup.found) ok = false;
 
   if (!ok) form.querySelector(".err.show")?.scrollIntoView({ behavior: "smooth", block: "center" });
   return ok;
@@ -533,7 +672,17 @@ form.addEventListener("submit", async (e) => {
   });
 
   try {
-    await fetch(CONFIG.scriptUrl, { method: "POST", body });
+    const res  = await fetch(CONFIG.scriptUrl, { method: "POST", body });
+    const data = await res.json().catch(() => ({ result: "saved" }));
+    if (data.result === "not invited") {
+      btn.disabled = false;
+      btn.textContent = "שליחת אישור";
+      note("warn", '<span>😕</span><span>המספר הזה לא נמצא ברשימת המוזמנים. ' +
+        '<a href="https://wa.me/' + CONFIG.contactPhone + '" target="_blank" rel="noopener">כתבו לנו</a> ' +
+        'ונוסיף אתכם.</span>');
+      guestNote.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
     succeed(attending);
   } catch (err) {
     // גיבוי: שליחה "עיוורת" — השורה נרשמת גם אם אי אפשר לקרוא את התשובה
@@ -549,7 +698,7 @@ form.addEventListener("submit", async (e) => {
 });
 
 function succeed(attending){
-  try { localStorage.setItem("rsvp-sent", attending); } catch (e) {}
+  try { localStorage.setItem("rsvp-phone", $("#phone").value.trim()); } catch (e) {}
   $("#form-view").style.display = "none";
   $("#done-view").classList.add("show");
   if (attending === "כן") {
@@ -562,18 +711,17 @@ function succeed(attending){
   $("#done-view").scrollIntoView({ behavior: "smooth", block: "center" });
 }
 
-// מי שכבר אישר — רואה את מסך התודה, ויכול לשנות
+// מי שכבר אישר מהמכשיר הזה — ממלאים את הטלפון, והחיפוש בגיליון יזהה אותו
 try {
-  const prev = localStorage.getItem("rsvp-sent");
-  if (prev) succeed(prev);
+  const savedPhone = localStorage.getItem("rsvp-phone");
+  if (savedPhone) { $("#phone").value = savedPhone; scheduleLookup(); }
 } catch (e) {}
 
 $("#again").addEventListener("click", () => {
-  try { localStorage.removeItem("rsvp-sent"); } catch (e) {}
   $("#done-view").classList.remove("show");
   $("#form-view").style.display = "";
   $("#send").disabled = false;
-  $("#send").textContent = "שליחת אישור";
+  $("#send").textContent = lookup.rsvp ? "עדכון האישור" : "שליחת אישור";
   $("#name").focus();
 });
 </script>
