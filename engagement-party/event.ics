@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//itaybachar.com//engagement-party//HE
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:engagement-20270109-noga-itay@itaybachar.com
+DTSTAMP:20261214T000000Z
+DTSTART:20270109T163000Z
+DTEND:20270109T203000Z
+SUMMARY:מסיבת אירוסין · נגה ואיתי
+LOCATION:מקום בלב\, בנימין וולפוביץ׳ 13\, רעננה
+DESCRIPTION:חוגגים אירוסין. אישור הגעה: https://www.i
+ taybachar.com/engagement-party/
+URL:https://www.itaybachar.com/engagement-party/
+END:VEVENT
+END:VCALENDAR
