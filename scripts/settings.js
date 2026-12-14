@@ -26,9 +26,9 @@ function resetToStartScreen()
         //uncheck flying
         document.getElementById("flying-input").checked = false;
 
-        //Hide nav bar
+        //Hide nav bar and any open panel
         document.getElementById("navbar").classList.add("off-screen");
-        // document.getElementById("navbar").classList.add("hide");
+        hideAllPanels();
 
 
         //Check if its animating the opening

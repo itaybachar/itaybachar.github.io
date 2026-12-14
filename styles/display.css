@@ -1,182 +1,428 @@
+/* Panel contents. The chrome around them is arcade; what's inside has to be
+   readable in ten seconds by someone who has never played. */
+
 :root {
+    font-size: 16px;
+
     --background-color: rgb(6, 11, 25);
     --border-color: rgb(25, 35, 65);
-    font-size: 1rem;
 
-    --font-size-450: 1.218rem;
-    --font-size-500: 1.618rem;
-    --font-size-600: 2.018rem;
-    --font-size-700: 2.618rem;
+    --ink: #f2f4fb;
+    --ink-dim: #c3c9dd;
+    --accent: #ff4d57;
+    --accent-soft: #ffd3d6;
+
+    --body-font: "Balsamiq Sans", "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+    --neon-font: "Gochi Hand", "Comic Sans MS", cursive;
 
     --quick-transition: 0.4s;
 }
 
-.about {
+html,
+body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
     background-color: var(--background-color);
-    display: grid;
-    grid-template-columns: 4fr 0.5fr;
-    grid-template-rows: min-content 4fr 0.5fr;
-    position: relative;
-    transform: translateZ(20vmin);
-
-    top: 0%;
-    left: 0%;
-
-    width: 50vw;
-
-    font-family: "Rubik", sans-serif;
-    font-weight: 400;
-    color: white;
-
-    border-radius: 10px;
-    border-style: solid;
-    box-shadow: 0 0 20px var(--border-color), 0 0 50px #0000ff, 0 0 55px DarkRed;
-    border-color: var(--border-color);
 }
 
+/* ---------------------------------------------------------------- the stage */
 
-.about.hide {
-    display: none;
-}
+.panel-stage {
+    z-index: 100;
+    position: absolute;
+    inset: 0;
 
-.about.show {
-    animation: fade-in 1s linear;
-}
-
-.about.off-screen {
-    animation: fade-out 1s linear forwards;
-}
-
-nav {
     display: flex;
-    height: 100%;
-    grid-row: 1/4;
-    grid-column: 2/3;
-}
-
-nav>.nav-section {
-    padding: 6rem 1.5rem;
-    display: flex;
-    box-sizing: border-box;
-
-    writing-mode: vertical-lr;
-
     align-items: center;
     justify-content: center;
 
-    font-size: var(--font-size-600);
+    padding: max(1rem, env(safe-area-inset-top)) 1rem max(1rem, env(safe-area-inset-bottom));
+    box-sizing: border-box;
+
+    -webkit-perspective: 100vh;
+    perspective: 100vh;
+
+    pointer-events: none;
 }
 
-#nav-buttons {
-    gap: 3rem;
+.panel-stage > .panel {
+    pointer-events: auto;
+}
+
+/* --------------------------------------------------------------- the panels */
+
+.panel {
     display: flex;
-}
-
-#nav-buttons>div {
-    text-decoration: none;
-    color: white;
-    cursor: pointer;
-    opacity: 0.8;
-}
-
-#nav-buttons>div:hover {
-    opacity: 1;
-}
-
-
-main {
-    display: flex;
-    flex-grow: 1;
-    position: relative;
-    align-items: center;
-}
-
-main>article {
-    /* display: flex; */
-    width: 100%;
-    position: absolute;
     flex-direction: column;
-    left: 0;
 
+    width: min(54rem, 100%);
+    max-height: 100%;
+    box-sizing: border-box;
+
+    /* Near-opaque: the nebula is lovely and it is not a reading surface. */
+    background-color: rgba(10, 8, 26, 0.97);
+    font-family: var(--body-font);
+    color: var(--ink);
+
+    animation: flicker 1.5s infinite alternate, floating 7s ease-in-out infinite;
 }
 
-main>article>.article-section {
-    height: 100%;
-    /* box-sizing: border-box; */
-    padding: 1rem 2rem;
-    /* border-right: 1px solid var(--border-color); */
-    /* gap: 2rem; */
-    overflow: hidden;
+.panel.hide {
+    display: none;
 }
 
-#links {
-    display: flex;
-    align-items: center;
-    justify-content: left;
-    gap: 3rem;
-    /* padding: 5px; */
-    font-size: var(--font-size-600);
-    padding-left: 10%;
+.panel.show {
+    animation:
+        flicker 1.5s infinite alternate,
+        floating 7s ease-in-out infinite,
+        panel-in 380ms cubic-bezier(0.18, 0.89, 0.32, 1.12) 170ms both;
+}
 
+/* On the way out the sign stops flickering and bobbing: one clean movement. */
+.panel.off-screen {
+    animation: panel-out 220ms cubic-bezier(0.45, 0, 0.75, 0.3) both;
+    pointer-events: none;
+}
+
+.panel:hover,
+.panel:focus-within {
+    animation-play-state: paused, paused, running;
+}
+
+/* The panel arrives from slightly behind and below, and lands with a small
+   overshoot. Transform only, so it stays on the compositor; `floating` uses
+   the separate `translate` property, so the two don't fight. */
+@keyframes panel-in {
+    0% {
+        opacity: 0;
+        transform: translate3d(0, 26px, -140px) scale(0.96);
+    }
+
+    55% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+}
+
+@keyframes panel-out {
+    0% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate3d(0, 14px, -90px) scale(0.97);
+    }
+}
+
+.panel-head {
+    padding: 1.6rem 2rem 0.4rem;
+}
+
+.panel-kicker {
+    margin: 0;
+    font-family: var(--neon-font);
+    font-size: 1.25rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    text-shadow: 0 0 18px rgba(255, 77, 87, 0.7);
+}
+
+.t-heading {
+    margin: 0.1rem 0 0;
+    font-family: var(--body-font);
+    font-weight: bold;
+    font-size: clamp(1.9rem, 5vw, 2.9rem);
+    line-height: 1.15;
+    color: #fff;
+    text-shadow: 0 0 30px rgba(255, 255, 255, 0.45), 0 0 6px rgba(0, 0, 255, 0.5);
+}
+
+.t-body {
+    padding: 0.6rem 2rem 2rem;
+    overflow-y: auto;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    color: var(--ink-dim);
+}
+
+.t-body p {
+    margin: 0 0 1rem;
+}
+
+.t-body .lede {
+    font-size: 1.1875rem;
+    color: var(--ink);
+}
+
+/* The back control sits top-right so it never collides with the heading. */
+.t-back {
+    position: absolute;
+    top: 0.9rem;
+    right: 1.1rem;
+    z-index: 2;
+
+    background: none;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 999px;
+    padding: 0.35rem 0.9rem;
+
+    font-family: var(--body-font);
+    font-size: 0.95rem;
+    color: #fff;
+    cursor: pointer;
+    opacity: 0.85;
+    transition: 0.2s;
+}
+
+.t-back:hover,
+.t-back:focus-visible {
+    opacity: 1;
+    border-color: var(--accent);
+    color: var(--accent-soft);
+}
+
+/* ------------------------------------------------------------ about: stats */
+
+.stat-list {
+    list-style: none;
+    margin: 1.4rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 0.5rem;
+}
+
+.stat-list li {
+    display: grid;
+    grid-template-columns: 9rem 1fr;
+    gap: 1rem;
+    padding: 0.45rem 0;
     border-top: 1px solid var(--border-color);
 }
 
-#links>a {
+.stat-key {
+    font-family: var(--body-font);
+    font-weight: bold;
+    font-size: 0.95rem;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.stat-val {
+    color: var(--ink);
+}
+
+/* -------------------------------------------------------- projects: levels */
+
+.levels {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.levels li {
+    display: grid;
+    grid-template-columns: 3.5rem 1fr;
+    gap: 1rem;
+    padding: 1rem 0;
+    border-top: 1px solid var(--border-color);
+}
+
+.levels li:first-child {
+    border-top: none;
+}
+
+.level-no {
+    font-family: var(--neon-font);
+    font-size: 1.7rem;
+    line-height: 1.1;
+    color: var(--accent);
+    text-shadow: 0 0 18px rgba(255, 77, 87, 0.6);
+}
+
+.level-name {
+    margin: 0;
+    font-family: var(--body-font);
+    font-size: 1.35rem;
+    font-weight: bold;
+    color: #fff;
+}
+
+.level-desc {
+    margin: 0.2rem 0 0.5rem;
+}
+
+.level-links {
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+.level-links a,
+.coin-slots a {
+    display: inline-block;
+    padding: 0.3rem 0.85rem;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 999px;
+
+    font-family: var(--body-font);
+    font-size: 0.95rem;
     color: #fff;
     text-decoration: none;
-    opacity: 0.8;
+    transition: 0.2s;
 }
 
-#links>a:hover {
-    opacity: 1;
+.level-links a:hover,
+.level-links a:focus-visible,
+.coin-slots a:hover,
+.coin-slots a:focus-visible {
+    border-color: var(--accent);
+    color: var(--accent-soft);
+    box-shadow: 0 0 14px rgba(255, 77, 87, 0.45);
 }
 
-#article-title {
-    font-weight: 700;
-    font-size: var(--font-size-700);
+/* ------------------------------------------------------------- the hackathon */
 
+.score-row {
     display: flex;
-    align-items: center;
-    padding-left: 10%;
-    opacity: 0.85;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: 0.5rem 0 1rem;
 }
 
-#back {
-    font-size: var(--font-size-600);
-    cursor: pointer;
-    opacity: 0.8;
+.score-rank {
+    font-family: var(--neon-font);
+    font-size: clamp(3rem, 12vw, 4.5rem);
+    line-height: 1;
+    color: var(--accent);
+    text-shadow: 0 0 40px rgba(255, 77, 87, 0.8), 0 0 10px rgba(255, 77, 87, 0.6);
 }
 
-#back:hover {
-    opacity: 1;
+.score-of {
+    font-size: 1.1875rem;
+    color: var(--ink);
 }
 
-#article-body {
-    align-items: center;
-    padding-left: 10%;
-    padding-right: 10%;
-    opacity: 0.8;
-    font-size: var(--font-size-500);
+/* ---------------------------------------------------------------- contact */
+
+.coin-slots {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin: 0.4rem 0 1.2rem;
 }
 
-main>article[data-status="inactive"] {
-    transform: translateX(-500%);
+.coin-slots a {
+    font-size: 1.15rem;
+    padding: 0.5rem 1.2rem;
 }
 
-.about>.grid-section {
-    height: 100%;
-    box-sizing: border-box;
-    padding: 10px 10px;
-    border-right: 1px solid var(--border-color);
-    /* transition: var(--quick-transition); */
-}
+/* ------------------------------------------------------------------- 1-UP */
 
-#info {
-    z-index: 100;
+.oneup {
     position: absolute;
-    top: 25%;
-    left: 25%;
-    -webkit-perspective: 100vh;
-    perspective: 100vh;
-    animation: floating 7s ease-in-out infinite;
+    z-index: 200;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    font-family: var(--neon-font);
+    font-size: clamp(1.5rem, 4.5vw, 2.4rem);
+    letter-spacing: 0.08em;
+    color: #8bff9e;
+    text-shadow: 0 0 40px #26ff5a, 0 0 12px #0f0;
+
+    opacity: 0;
+    pointer-events: none;
+}
+
+.oneup.flash {
+    animation: oneup-rise 620ms cubic-bezier(0.2, 0.7, 0.3, 1) 240ms forwards;
+}
+
+@keyframes oneup-rise {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, 10%) scale(0.9);
+    }
+
+    30% {
+        opacity: 0.85;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -260%) scale(1.02);
+    }
+}
+
+/* -------------------------------------------------------------- narrow screens */
+
+@media (max-width: 40rem) {
+    .panel-head {
+        padding: 1.3rem 1.1rem 0.3rem;
+    }
+
+    .t-body {
+        padding: 0.5rem 1.1rem 1.4rem;
+        font-size: 1rem;
+    }
+
+    .t-back {
+        top: 0.6rem;
+        right: 0.6rem;
+        font-size: 0.95rem;
+        padding: 0.3rem 0.7rem;
+    }
+
+    /* The heading would otherwise run under the Back pill. */
+    .panel-head {
+        padding-right: 6.5rem;
+    }
+
+    .stat-list li,
+    .levels li {
+        grid-template-columns: 1fr;
+        gap: 0.2rem;
+    }
+
+    .level-no {
+        font-size: 1.2rem;
+    }
+}
+
+/* ------------------------------------------------- people who asked for less */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .panel,
+    .panel.show,
+    .tile,
+    .oneup.flash,
+    .menu-container li button,
+    #info {
+        animation: none !important;
+    }
+
+    .panel {
+        box-shadow: 0 0 .5rem #fff, 0 0 2rem var(--neon-border-color);
+    }
+
+    .panel.off-screen {
+        display: none;
+    }
+
+    .background {
+        animation: none !important;
+    }
 }
