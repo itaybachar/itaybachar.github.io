@@ -608,6 +608,19 @@ sheet.addEventListener("click", (e) => {
 });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeSheet(); });
 
+/* ==========================================================================
+   3) הטופס — שמות, מספר אורחים, והגבלות לכל אורח
+   ========================================================================== */
+const form      = $("#rsvp");
+const nameInput = $("#name");
+const guestNote = $("#guest-note");
+const yesOnly   = $("#yes-only");
+const sendBtn   = $("#send");
+const partyBox  = $("#party");
+const countIn   = $("#count");
+const countOut  = $("#count-out");
+const plus = $("#plus"), minus = $("#minus");
+
 const DIETS = ["צמחוני", "טבעוני", "ללא גלוטן", "אלרגיה"];
 let inviteList = [];     // השמות מהגיליון, להשלמה אוטומטית בלבד
 let hasPrev = false;     // האם לשם הזה כבר יש אישור קיים
