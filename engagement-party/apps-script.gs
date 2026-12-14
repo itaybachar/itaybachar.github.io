@@ -30,7 +30,21 @@ function doGet(e) {
   const p = (e && e.parameter) || {};
 
   if (p.action === 'guests') {
-    return reply(p.callback, { guests: readGuests().map(g => ({ name: g.name, group: g.group })) });
+    // רשימת המוזמנים + כל מי שכבר שלח אישור, כדי שחוזרים יבחרו בדיוק
+    // את האיות שבו השתמשו — אחרת "איתי בכר" ו"איתי ב." הם שתי רשומות
+    const listed = readGuests().map(g => ({ name: g.name, group: g.group, source: 'list' }));
+    const seen = {};
+    listed.forEach(g => { seen[normalizeName(g.name)] = true; });
+
+    const extra = [];
+    readSubmitterNames().forEach(n => {
+      const k = normalizeName(n);
+      if (!k || seen[k]) return;
+      seen[k] = true;
+      extra.push({ name: n, group: '', source: 'rsvp' });
+    });
+
+    return reply(p.callback, { guests: listed.concat(extra) });
   }
 
   if (p.action === 'lookup') {
@@ -115,6 +129,18 @@ function readGuests() {
 }
 
 /** מחזיר את האישור הקודם של אותו שם, כדי למלא מראש את הטופס */
+/** שמות המאשרים בלבד (עמודה C) — לא שמות האורחים הנוספים.
+ *  אורח שנרשם ע"י מישהו אחר כבר נספר, ואם יבחר את שמו ויאשר שוב
+ *  ייווצר כפל. לכן הוא לא מופיע בהצעות. */
+function readSubmitterNames() {
+  const sheet = getSheet(RSVP_SHEET);
+  const last = sheet.getLastRow();
+  if (last < 2) return [];
+  return sheet.getRange(2, 3, last - 1, 1).getValues()
+    .map(r => String(r[0]).trim())
+    .filter(Boolean);
+}
+
 function findSubmission(key) {
   if (!key) return null;
   const sheet = getSheet(RSVP_SHEET);

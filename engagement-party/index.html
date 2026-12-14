@@ -698,7 +698,10 @@ nameInput.addEventListener("input", () => {
 });
 
 async function checkName(typed){
-  const known = inviteList.filter(g => normName(g.name) === normName(typed))[0];
+  // רק מי שבאמת ברשימת המוזמנים מקבל "מצאנו אותך ברשימה";
+  // שמות שהגיעו מאישורים קודמים משמשים להשלמה בלבד
+  const known = inviteList.filter(g =>
+    g.source !== "rsvp" && normName(g.name) === normName(typed))[0];
 
   try {
     const r = await jsonp({ action: "lookup", name: typed });
