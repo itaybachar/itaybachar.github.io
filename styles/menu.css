@@ -7,10 +7,14 @@
 
     color: #eeeeee;
 
-    top: 32vh;
+    /* Anchored by the middle of the block, not its top edge: it's a column
+       of four now, so a top offset tuned for one line hung it far too low.
+       44vh rather than 50 keeps it clear of the terrain coming up the
+       bottom of the screen. */
+    top: 44vh;
     left: 50vw;
 
-    transform: translateX(-50%);
+    transform: translate(-50%, -50%);
 
     -webkit-perspective: 100vh;
     perspective: 100vh;
@@ -67,7 +71,7 @@
     font-family: "Balsamiq Sans", "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
     font-weight: bold;
     line-height: 1.25;
-    font-size: clamp(1.5rem, 3.4vw, 2.6rem);
+    font-size: clamp(1.8rem, 3.4vw, 2.6rem);
     transition: 1s;
     text-shadow:
         0 0 80px #ffffff, 0 0 30px #008000, 0 0 6px #0000ff,
@@ -148,13 +152,9 @@
     }
 }
 
-/* Four items don't fit on one line on a phone; two by two reads better than
-   a ragged wrap. */
+/* Phones get the clamp's floor, and more generous tap targets. The vertical
+   position needs no override now that the block is centred on itself. */
 @media (max-width: 40rem) {
-    .menu-container {
-        top: 28vh;
-    }
-
     .menu-container ul {
         max-width: 92vw;
     }
