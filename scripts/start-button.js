@@ -4,11 +4,8 @@ function startButton()
 {
     document.getElementById("title-name").classList.add("small");
     document.getElementById("start-container").classList.add("hide");
-    document.getElementById("flying-setting").classList.remove("hide");
-    document.getElementById("flying-input").disabled = true;
-    document.getElementById("flying-input").checked = true;
-
-    document.getElementById("flying-input").disabled = true;
+    // The control appears once the terrain has finished booting up.
+    document.getElementById("motion-toggle").classList.add("hide");
 
     initCanvas();
 
@@ -32,9 +29,9 @@ function expandTerrain()
         height = reachHeight;
         clearInterval(terrainStartAnimator);
         terrainStartAnimator = undefined;
-        document.getElementById("flying-input").disabled = false;
-        document.getElementById("background").classList.add("moving");
+        document.getElementById("motion-toggle").classList.remove("hide");
         startMovement();
+        syncMotionButton(true);
     }
     else
     {
@@ -48,13 +45,12 @@ function fastStart()
 {
     document.getElementById("title-name").classList.add("small");
     document.getElementById("start-container").classList.add("hide");
-    document.getElementById("flying-setting").classList.remove("hide");
+    document.getElementById("motion-toggle").classList.remove("hide");
     initCanvas();
 
     height = reachHeight;
     drawTerrain();
-    document.getElementById("flying-input").disabled = false;
-    document.getElementById("background").classList.remove("moving");
+    syncMotionButton(false);
 }
 
 document.addEventListener('DOMContentLoaded', function ()

@@ -24,10 +24,11 @@
     <meta property="og:description"
         content="Software engineer in Tel Aviv. Backend platforms and LLM agents. Previously Expedia Group." />
     <meta property="og:image" content="https://www.itaybachar.com/res/og_img.jpg" />
-    <meta property="og:image:width" content="1449" />
-    <meta property="og:image:height" content="864" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:image:alt"
-        content="A neon PRESS TO START button over a wireframe terrain and a purple nebula" />
+        content="The About panel: neon lettering over a purple nebula, reading &quot;Software engineer in Tel Aviv. I build backend platforms and LLM agents. Previously at Expedia Group.&quot;" />
     <meta name="twitter:card" content="summary_large_image" />
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -71,15 +72,17 @@
     <!-- Background -->
     <canvas id="canvas" aria-hidden="true"></canvas>
 
-    <!-- Settings -->
-    <div class="settings">
-        <label id='flying-setting' class="setting-option hide">Flying
-            <input id="flying-input" onclick="toggleFlying(this)" onkeydown="return false" type="checkbox">
-            <span class="box-outline">
-            </span>
-            <span class="checkmark">X</span>
-        </label>
-    </div>
+    <!-- Stop the flight. Small on purpose: it's a control, not a feature. -->
+    <button id="motion-toggle" class="motion-toggle hide" onclick="toggleMotion()"
+        aria-label="Pause the flight" title="Pause the flight (space)">
+        <svg class="ic-pause" viewBox="0 0 16 16" aria-hidden="true">
+            <rect x="4.5" y="3" width="2.6" height="10" rx="1.1" />
+            <rect x="8.9" y="3" width="2.6" height="10" rx="1.1" />
+        </svg>
+        <svg class="ic-play" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M5.5 3.2 13 8l-7.5 4.8Z" />
+        </svg>
+    </button>
 
     <!-- 1-UP, flashed when a panel opens -->
     <div id="oneup" class="oneup" aria-hidden="true">1-UP</div>
@@ -102,9 +105,9 @@
                     Previously at Expedia Group.
                 </p>
                 <p>
-                    I like maths, problem solving and making things you can actually look at. The
-                    terrain you're flying over is a perspective projection I wrote by hand, which
-                    tells you most of what you need to know.
+                    I like maths and problem solving, and I especially like watching maths
+                    turn into something you can look at. The terrain you're flying over is a
+                    perspective projection I wrote by hand.
                 </p>
                 <ul class="stat-list">
                     <li>
@@ -199,6 +202,11 @@
                         </div>
                     </li>
                 </ul>
+                <p class="panel-footer">
+                    <a href="https://github.com/itaybachar" target="_blank" rel="noopener">
+                        <i class="fa-brands fa-github" aria-hidden="true"></i> Everything else on GitHub
+                    </a>
+                </p>
             </div>
         </section>
 
@@ -237,8 +245,8 @@
                     <a href="https://www.linkedin.com/in/itay-bachar" target="_blank" rel="noopener">
                         <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i> LinkedIn
                     </a>
-                    <a href="https://github.com/itaybachar" target="_blank" rel="noopener">
-                        <i class="fa-brands fa-github" aria-hidden="true"></i> GitHub
+                    <a href="mailto:itay.bachar01@gmail.com">
+                        <i class="fa-regular fa-envelope" aria-hidden="true"></i> Email
                     </a>
                 </div>
                 <p>LinkedIn is the fastest way to reach me.</p>

@@ -46,6 +46,7 @@ function openPanel(name)
     panel.classList.remove('hide', 'off-screen');
     panel.classList.add('show');
     openPanelName = name;
+    document.body.classList.add('panel-open');
 
     flashOneUp();
 
@@ -64,6 +65,7 @@ function closePanel()
 
     panel.classList.remove('show');
     panel.classList.add('off-screen');
+    document.body.classList.remove('panel-open');
 
     window.setTimeout(function ()
     {
@@ -84,6 +86,7 @@ function closePanel()
 function hideAllPanels()
 {
     openPanelName = undefined;
+    document.body.classList.remove('panel-open');
     PANELS.forEach(function (name)
     {
         const panel = panelEl(name);

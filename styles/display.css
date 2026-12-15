@@ -290,6 +290,28 @@ body {
     box-shadow: 0 0 14px rgba(255, 77, 87, 0.45);
 }
 
+/* A quieter link than the level pills: it leaves the site, and it isn't one
+   of the projects. */
+.panel-footer {
+    margin: 1.2rem 0 0;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-color);
+}
+
+.panel-footer a {
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+    padding-bottom: 2px;
+    transition: 0.2s;
+}
+
+.panel-footer a:hover,
+.panel-footer a:focus-visible {
+    color: var(--accent-soft);
+    border-bottom-color: var(--accent);
+}
+
 /* ------------------------------------------------------------- the hackathon */
 
 .score-row {
